@@ -15,13 +15,6 @@ const platforms = [
     color: "#FF8735",
     symbol: "◎",
   },
-  {
-    name: "TIKTOK",
-    description: "DÉCOUVRIR LES VIDÉOS",
-    url: null,
-    color: "#FF294D",
-    symbol: "♪",
-  },
 ];
 ---
 
@@ -46,7 +39,7 @@ const platforms = [
 
       <nav aria-label="Navigation principale">
         <a href="#musique">MUSIQUE</a>
-        <a href="#concerts">CONCERTS</a>
+        <a href="#biographie">BIOGRAPHIE</a>
         <a href="#contact">CONTACT</a>
       </nav>
 
@@ -54,7 +47,8 @@ const platforms = [
     </header>
 
     <main>
-      <section class="hero">
+      <!-- ACCUEIL -->
+      <section class="hero" id="top">
         <div class="noise"></div>
         <div class="hero-glow"></div>
 
@@ -88,6 +82,7 @@ const platforms = [
         <div class="floating-shape shape-two"></div>
       </section>
 
+      <!-- PLATEFORMES -->
       <section class="platforms" id="plateformes">
         <div class="section-label">
           <span>01 / RETROUVER L'ARTISTE</span>
@@ -108,18 +103,15 @@ const platforms = [
               </div>
               <h3>{platform.name}</h3>
               <p>{platform.description}</p>
-              {platform.url ? (
-                <a href={platform.url} target="_blank" rel="noopener noreferrer" aria-label={`Retrouver L'VOID sur ${platform.name}`}>
-                  DÉCOUVRIR <span>↗</span>
-                </a>
-              ) : (
-                <span class="platform-soon">LIEN À AJOUTER</span>
-              )}
+              <a href={platform.url} target="_blank" rel="noopener noreferrer">
+                DÉCOUVRIR <span>↗</span>
+              </a>
             </article>
           ))}
         </div>
       </section>
 
+      <!-- MUSIQUE -->
       <section class="music-section" id="musique">
         <div class="section-label">
           <span>02 / MUSIQUE</span>
@@ -146,29 +138,61 @@ const platforms = [
         </div>
       </section>
 
+      <!-- CONCERTS : UN SEUL COMPTE À REBOURS -->
       <section class="concert-section" id="concerts">
         <div class="section-label">
           <span>03 / LIVE</span>
           <span>SCÈNE & ÉVÉNEMENTS</span>
         </div>
+
         <div class="concert-content">
           <div>
             <span class="mini-label">EN DIRECT DU VOID</span>
             <h2>ON SE VOIT<br />BIENTÔT<span class="orange"> ?</span></h2>
           </div>
-          <p>Les prochaines dates, les lieux et les billets seront annoncés ici. Reste connecté.</p>
+          <p>Le prochain rendez-vous approche. Prépare-toi pour le 18 décembre.</p>
         </div>
-        <div class="concert-line">
-          <span>PROCHAINES DATES</span>
-          <span>ANNONCES À VENIR <i></i></span>
+
+        <div class="concert-timer">
+          <div class="timer-stars"></div>
+
+          <div class="timer-content">
+            <span class="timer-label">PROCHAIN CONCERT</span>
+            <h3>18 <span>DÉCEMBRE</span></h3>
+            <p class="timer-year">2026</p>
+
+            <div class="timer-units" id="concert-timer">
+              <div class="timer-unit">
+                <strong id="days">00</strong>
+                <span>JOURS</span>
+              </div>
+              <div class="timer-unit">
+                <strong id="hours">00</strong>
+                <span>HEURES</span>
+              </div>
+              <div class="timer-unit">
+                <strong id="minutes">00</strong>
+                <span>MINUTES</span>
+              </div>
+              <div class="timer-unit">
+                <strong id="seconds">00</strong>
+                <span>SECONDES</span>
+              </div>
+            </div>
+
+            <div class="timer-line"></div>
+            <p class="timer-footer">18.12.2026 — SAVE THE DATE</p>
+          </div>
         </div>
       </section>
 
+      <!-- CONTACT -->
       <section class="contact-section" id="contact">
         <span class="mini-label">04 / RESTONS CONNECTÉS</span>
         <h2>THE VOID<br /><span class="gradient-text">IS CALLING.</span></h2>
         <p>Pour les collaborations, les concerts et les demandes professionnelles.</p>
-        <a href="https://www.instagram.com/lvoid_off7/" target="_blank" rel="noopener noreferrer" class="main-button">
+
+        <a href="mailto:aagdim2@gmail.com" class="main-button">
           CONTACTER L'ARTISTE ↗
         </a>
       </section>
@@ -179,6 +203,36 @@ const platforms = [
       <span>© {new Date().getFullYear()} L'VOID — TOUS DROITS RÉSERVÉS</span>
       <a href="#top">RETOUR EN HAUT ↑</a>
     </footer>
+
+    <script>
+      const concertDate = new Date("2026-12-18T00:00:00+01:00").getTime();
+
+      function updateConcertTimer() {
+        const distance = concertDate - Date.now();
+
+        const timer = document.querySelector("#concert-timer");
+
+        if (!timer) return;
+
+        if (distance <= 0) {
+          timer.innerHTML = '<p class="timer-finished">LE GRAND JOUR EST ARRIVÉ</p>';
+          return;
+        }
+
+        const days = Math.floor(distance / 86400000);
+        const hours = Math.floor((distance % 86400000) / 3600000);
+        const minutes = Math.floor((distance % 3600000) / 60000);
+        const seconds = Math.floor((distance % 60000) / 1000);
+
+        document.querySelector("#days").textContent = String(days).padStart(2, "0");
+        document.querySelector("#hours").textContent = String(hours).padStart(2, "0");
+        document.querySelector("#minutes").textContent = String(minutes).padStart(2, "0");
+        document.querySelector("#seconds").textContent = String(seconds).padStart(2, "0");
+      }
+
+      updateConcertTimer();
+      setInterval(updateConcertTimer, 1000);
+    </script>
   </body>
 </html>
 
@@ -205,14 +259,18 @@ const platforms = [
     position: relative;
     z-index: 5;
   }
+
   .brand-mark {
     font-family: "Barlow Condensed", sans-serif;
     font-size: 27px;
     font-weight: 900;
     letter-spacing: -1px;
   }
+
   .star { color: #ff294d; }
+
   nav { display: flex; gap: 34px; }
+
   nav a, .header-cta {
     font-size: 10px;
     font-weight: 700;
@@ -220,6 +278,7 @@ const platforms = [
     color: #b6b5c1;
     transition: color .2s;
   }
+
   nav a:hover, .header-cta:hover { color: #ff294d; }
   .header-cta { color: white; }
   .header-cta span { color: #20dcc5; margin-left: 8px; }
@@ -239,6 +298,7 @@ const platforms = [
       radial-gradient(ellipse at 30% 65%, #ff294d20, transparent 36%),
       #09090d;
   }
+
   .noise {
     position: absolute;
     inset: 0;
@@ -247,6 +307,7 @@ const platforms = [
     pointer-events: none;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
   }
+
   .hero-glow {
     position: absolute;
     width: 350px;
@@ -259,6 +320,7 @@ const platforms = [
     opacity: .18;
     z-index: -1;
   }
+
   .hero-top, .hero-index, .section-label {
     display: flex;
     justify-content: space-between;
@@ -268,13 +330,16 @@ const platforms = [
     letter-spacing: 2px;
     color: #858493;
   }
+
   .hero-content { position: relative; z-index: 2; }
+
   .hero-kicker, .mini-label {
     color: #20dcc5;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 2px;
   }
+
   .pulse {
     display: inline-block;
     height: 7px;
@@ -284,6 +349,7 @@ const platforms = [
     background: #20dcc5;
     box-shadow: 0 0 14px #20dcc5;
   }
+
   .hero h1 {
     margin: 18px 0 20px;
     font-family: "Barlow Condensed", sans-serif;
@@ -292,26 +358,32 @@ const platforms = [
     line-height: .78;
     letter-spacing: -8px;
   }
+
   .hero h1 span {
     background: linear-gradient(105deg, #ff294d 10%, #a638bc 50%, #315cff 92%);
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
   }
+
   .hero h1 sup { font: 14px "Space Grotesk"; vertical-align: top; letter-spacing: 0; }
+
   .hero-bottom {
     display: flex;
     align-items: end;
     justify-content: space-between;
     gap: 25px;
   }
+
   .hero-bottom p {
     font-size: clamp(15px, 2vw, 22px);
     font-weight: 700;
     line-height: 1.55;
     letter-spacing: 2px;
   }
+
   .hero-bottom p span { color: #ff8735; }
+
   .main-button {
     display: inline-flex;
     align-items: center;
@@ -326,14 +398,17 @@ const platforms = [
     letter-spacing: 1.2px;
     transition: transform .2s, filter .2s;
   }
+
   .main-button:hover { transform: translateY(-3px); filter: brightness(1.15); }
   .hero-index { color: #62616e; }
+
   .floating-shape {
     position: absolute;
     border: 1px solid #ffffff15;
     transform: rotate(35deg);
     pointer-events: none;
   }
+
   .shape-one { width: 150px; height: 150px; right: 14%; top: 19%; border-color: #315cff55; }
   .shape-two { width: 80px; height: 80px; right: 23%; top: 35%; border-color: #ff873555; }
 
@@ -341,7 +416,9 @@ const platforms = [
     padding: 95px 7%;
     border-top: 1px solid #24232c;
   }
+
   .section-label { padding-bottom: 22px; border-bottom: 1px solid #292832; }
+
   .platforms h2, .music-section h2, .concert-section h2, .contact-section h2 {
     font-family: "Barlow Condensed", sans-serif;
     font-size: clamp(55px, 8vw, 105px);
@@ -349,24 +426,28 @@ const platforms = [
     letter-spacing: -2px;
     margin: 48px 0 15px;
   }
+
   .gradient-text {
     background: linear-gradient(100deg, #ff294d, #7544db, #315cff, #20dcc5);
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
   }
+
   .section-intro, .music-layout p, .concert-content p, .contact-section p {
     color: #9b99a8;
     font-size: 14px;
     line-height: 1.8;
     max-width: 500px;
   }
+
   .platform-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 15px;
     margin-top: 42px;
   }
+
   .platform-card {
     min-height: 230px;
     padding: 25px;
@@ -375,17 +456,21 @@ const platforms = [
     border-radius: 5px;
     transition: transform .25s, border-color .25s;
   }
+
   .platform-card:hover { transform: translateY(-5px); border-color: var(--accent); }
   .platform-top { display: flex; justify-content: space-between; align-items: center; }
   .platform-symbol { font-size: 29px; color: var(--accent); }
   .platform-number { color: #646271; font-size: 10px; }
+
   .platform-card h3 {
     font-family: "Barlow Condensed", sans-serif;
     font-size: 32px;
     margin: 25px 0 4px;
   }
+
   .platform-card p { color: #8d8b99; font-size: 10px; letter-spacing: 1px; }
-  .platform-card a, .platform-soon {
+
+  .platform-card a {
     display: inline-block;
     margin-top: 20px;
     color: var(--accent);
@@ -393,8 +478,8 @@ const platforms = [
     font-weight: 700;
     letter-spacing: 1px;
   }
+
   .platform-card a span { margin-left: 12px; }
-  .platform-soon { color: #777583; }
 
   .music-layout {
     display: grid;
@@ -403,8 +488,10 @@ const platforms = [
     gap: 45px;
     padding-top: 35px;
   }
+
   .music-layout h2 { margin-top: 20px; }
   .red { color: #ff294d; }
+
   .outline-button {
     display: inline-block;
     margin-top: 25px;
@@ -416,7 +503,9 @@ const platforms = [
     letter-spacing: 1px;
     transition: background .2s;
   }
+
   .outline-button:hover { background: #ff294d20; }
+
   .sound-art {
     height: 340px;
     position: relative;
@@ -426,6 +515,7 @@ const platforms = [
     background: radial-gradient(circle at 50% 50%, #315cff30, #111119 65%);
     border: 1px solid #292832;
   }
+
   .sound-circle {
     position: absolute;
     width: 220px;
@@ -433,8 +523,10 @@ const platforms = [
     border: 1px solid #ff294d80;
     border-radius: 50%;
   }
+
   .circle-b { width: 175px; height: 175px; border-color: #315cff; }
   .circle-c { width: 125px; height: 125px; border-color: #20dcc5; }
+
   .sound-word {
     position: relative;
     font: 900 75px "Barlow Condensed", sans-serif;
@@ -443,8 +535,10 @@ const platforms = [
     -webkit-background-clip: text;
     color: transparent;
   }
+
   .sound-caption { position: absolute; bottom: 20px; font-size: 9px; letter-spacing: 2px; color: #8d8b99; }
   .orange { color: #ff8735; }
+
   .concert-content {
     display: flex;
     align-items: end;
@@ -452,24 +546,129 @@ const platforms = [
     gap: 35px;
     padding: 30px 0 45px;
   }
+
   .concert-content h2 { margin-bottom: 0; }
-  .concert-line {
-    padding: 20px 0;
-    border-top: 1px solid #292832;
-    border-bottom: 1px solid #292832;
-    display: flex;
-    justify-content: space-between;
-    color: #aaa8b6;
-    font-size: 10px;
-    letter-spacing: 1.5px;
+
+  /* COMPTE À REBOURS */
+  .concert-timer {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 65px 25px;
+    border: 1px solid rgba(135, 125, 190, .16);
+    border-radius: 18px;
+    background:
+      radial-gradient(ellipse at 18% 20%, rgba(47, 73, 150, .19), transparent 45%),
+      radial-gradient(ellipse at 82% 75%, rgba(132, 35, 76, .16), transparent 45%),
+      linear-gradient(135deg, #090a13, #10101d 55%, #090910);
+    text-align: center;
   }
-  .concert-line i { display: inline-block; height: 7px; width: 7px; margin-left: 10px; border-radius: 50%; background: #ff8735; }
+
+  .timer-stars {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: .5;
+    background-image:
+      radial-gradient(1px 1px at 12% 25%, #fff, transparent),
+      radial-gradient(1px 1px at 32% 72%, #aabaff, transparent),
+      radial-gradient(2px 2px at 78% 22%, #fff, transparent),
+      radial-gradient(1px 1px at 90% 65%, #d6baff, transparent),
+      radial-gradient(1px 1px at 60% 85%, #fff, transparent),
+      radial-gradient(1px 1px at 45% 15%, #fff, transparent);
+    background-size: 190px 160px;
+  }
+
+  .timer-content { position: relative; z-index: 1; }
+
+  .timer-label {
+    color: #aaa9c5;
+    font-size: 10px;
+    letter-spacing: 5px;
+  }
+
+  .timer-content h3 {
+    margin: 22px 0 0;
+    color: #fff;
+    font-size: clamp(42px, 8vw, 76px);
+    font-weight: 700;
+    letter-spacing: -3px;
+    line-height: 1;
+  }
+
+  .timer-content h3 span { color: #b7b5d8; }
+
+  .timer-year {
+    margin: 10px 0 38px;
+    color: #85849e;
+    font-size: 13px;
+    letter-spacing: 8px;
+  }
+
+  .timer-units {
+    display: flex;
+    justify-content: center;
+    gap: clamp(10px, 3vw, 30px);
+    flex-wrap: wrap;
+  }
+
+  .timer-unit {
+    min-width: 105px;
+    padding: 19px 12px;
+    border: 1px solid rgba(157, 151, 210, .17);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .035);
+    box-shadow: 0 0 25px rgba(91, 83, 170, .07);
+    backdrop-filter: blur(8px);
+  }
+
+  .timer-unit strong {
+    display: block;
+    color: #fff;
+    font-size: clamp(30px, 5vw, 43px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 22px rgba(133, 145, 255, .25);
+  }
+
+  .timer-unit span {
+    display: block;
+    margin-top: 7px;
+    color: #9694ad;
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .timer-line {
+    width: 75px;
+    height: 2px;
+    margin: 38px auto 17px;
+    background: linear-gradient(90deg, #657bdb, #c04b75);
+    box-shadow: 0 0 15px rgba(116, 112, 220, .5);
+  }
+
+  .timer-footer {
+    color: #77768d;
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .timer-finished {
+    color: white;
+    font-size: 20px;
+    letter-spacing: 2px;
+  }
+
   .contact-section {
     text-align: center;
     background: radial-gradient(ellipse at 50% 110%, #315cff25, transparent 55%), #0d0d14;
   }
+
   .contact-section h2 { margin: 30px 0 15px; }
   .contact-section p { margin: 0 auto 25px; }
+
   footer {
     padding: 28px 7%;
     display: flex;
@@ -497,6 +696,9 @@ const platforms = [
     .music-layout { grid-template-columns: 1fr; gap: 35px; }
     .sound-art { height: 280px; }
     .concert-content { align-items: flex-start; flex-direction: column; gap: 10px; }
+    .concert-timer { padding: 50px 14px; }
+    .timer-unit { min-width: 72px; padding: 14px 8px; }
+    .timer-unit span { font-size: 8px; letter-spacing: 1px; }
     footer { flex-wrap: wrap; padding: 25px 5%; }
   }
 
@@ -505,4 +707,3 @@ const platforms = [
     *, *::before, *::after { transition-duration: .01ms !important; }
   }
 </style>
-

@@ -1,950 +1,4536 @@
-
----
-const spotify = "https://open.spotify.com/artist/3sOsC8MaqroXiAPWRFste";
-
-const tracks = [
-  {
-    title: "ROME",
-    cover: "/01-rome.png",
-    url: "https://open.spotify.com/album/7lu5nSN9NszvRZqjhoxPcc",
-  },
-  {
-    title: "EMPIRE",
-    cover: "/02-empire.png",
-    url: "https://open.spotify.com/track/02U5JlDA7DzTYnIECZec8O",
-  },
-  {
-    title: "CHROME",
-    cover: "/03-chrome.png",
-    url: "https://open.spotify.com/track/30DjIexuynDR421oi3BgVs",
-  },
-  {
-    title: "BELIEVE",
-    cover: "/04-believe.png",
-    url: "https://open.spotify.com/track/6IegBHlTzVw3jO0Cs6Ehqn",
-  },
-  {
-    title: "CONTROL",
-    cover: "/05-control.png",
-    url: "https://open.spotify.com/track/5ZMhTpIGdDHT38XiW4mcOh",
-  },
-];
----
-
 <!doctype html>
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#08080c" />
-    <meta name="description" content="L'VOID — Musique, sorties et concerts." />
-    <title>L'VOID — Musique</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  </head>
-
-  <body>
-    <header class="header">
-      <a href="#accueil" class="brand" aria-label="Accueil L'VOID">
-        <img src="/logo-lvoid.png" alt="STAR B☆Y" />
-      </a>
-
-      <nav>
-        <a href="#accueil">ACCUEIL</a>
-        <a href="#musique">MUSIQUE</a>
-        <a href="#concerts">BIOGRAPHIE</a>
-        <a href="#contact">CONTACT</a>
-      </nav>
-
-      <a class="spotify-top" href={spotify} target="_blank" rel="noreferrer">
-        SPOTIFY ↗
-      </a>
-    </header>
-
-    <main>
-      <!-- ACCUEIL / TROU NOIR -->
-      <section class="hero" id="accueil">
-        <canvas id="blackhole" aria-label="Trou noir animé L'VOID"></canvas>
-        <div class="hero-vignette"></div>
-        <h1 class="blackhole-title">L'VOID</h1>
-        <span class="drag-hint">GLISSER POUR FAIRE TOURNER</span>
-      </section>
-
-      <!-- MUSIQUE -->
-      <section class="music section" id="musique">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">CATALOGUE OFFICIEL</span>
-            <h2>DISCOGRAPHIE<span>.</span></h2>
-          </div>
-
-          <a href={spotify} target="_blank" rel="noreferrer" class="all-music">
-            TOUT ÉCOUTER SUR SPOTIFY ↗
-          </a>
-        </div>
-
-        <div class="track-grid">
-          {tracks.map((track, index) => (
-            <article class="track-card">
-              <a
-                class="cover-link"
-                href={track.url}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`Écouter ${track.title} sur Spotify`}
-              >
-                <img src={track.cover} alt={`Pochette de ${track.title}`} />
-                <span class="play">▶</span>
-                <span class="track-number">0{index + 1}</span>
-              </a>
-
-              <div class="track-info">
-                <h3>{track.title}</h3>
-                <a href={track.url} target="_blank" rel="noreferrer">
-                  ÉCOUTER SUR SPOTIFY ↗
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <!-- BIOGRAPHIE -->
-      <section id="concerts" class="bio-section">
-        <div class="bio-container">
-          <div class="bio-heading">
-            <span class="bio-eyebrow">DERRIÈRE LE NOM</span>
-            <h2>QUI EST <span>L'VOID ?</span></h2>
-            <div class="bio-line"></div>
-          </div>
-
-          <div class="bio-content">
-            <p class="bio-quote">« 3kel 3la had smiya. »</p>
-
-            <p>
-              Originaire de <strong>Rabat</strong>, L’Void s’impose comme
-              l’une des voix singulières de la nouvelle scène rap marocaine.
-              Entre Rap / Hip-Hop tranchant, rythmiques Afrobeats et
-              productions sombres, il façonne une esthétique frontale,
-              cinématographique et résolument moderne.
-            </p>
-
-            <p>
-              À travers des sorties marquantes telles que
-              <strong>« ROME », « EMPIRE », « BELIEVE », « CHROME »,
-              « CONTROL » et « VOID.VOL.1 »</strong>, L’Void impose une
-              signature brute et une identité sonore immédiatement
-              reconnaissable.
-            </p>
-
-            <p>
-              Porté par une écriture affûtée et une vision sans compromis,
-              chaque morceau agit comme une déclaration d’intention.
-              <strong>Retenez bien ce nom.</strong>
-            </p>
-          </div>
-
-          <div class="bio-footer">
-            <span>L'VOID</span>
-            <span>RABAT · MOROCCO</span>
-            <span>3KEL 3LA HAD SMIYA.</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- CONTACT -->
-      <section id="contact" class="contact-section">
-        <span class="contact-label">RESTONS EN CONTACT</span>
-        <h2>CONTACT</h2>
-        <p>Pour toute demande professionnelle ou collaboration.</p>
-
-        <a href="mailto:aagdim2@gmail.com" class="contact-email">
-          <span>aagdim2@gmail.com</span>
-          <span class="contact-arrow">↗</span>
-        </a>
-
-        <div class="contact-socials">
-          <a
-            href="https://www.instagram.com/lvoid_off7/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            INSTAGRAM ↗
-          </a>
-          <a
-            href={spotify}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            SPOTIFY ↗
-          </a>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <img src="/logo-lvoid.png" alt="STAR B☆Y" />
-      <span>L'VOID © 2026</span>
-      <a href={spotify} target="_blank" rel="noreferrer">SPOTIFY ↗</a>
-    </footer>
-
-    <!-- ANIMATION DU TROU NOIR -->
-    <script>
-      const canvas = document.querySelector("#blackhole");
-      const ctx = canvas?.getContext("2d");
-
-      if (canvas && ctx) {
-        let width = 0;
-        let height = 0;
-        let rotation = 0;
-        let dragging = false;
-        let lastX = 0;
-        let velocity = 0;
-
-        const stars = Array.from({ length: 180 }, () => ({
-          x: Math.random(),
-          y: Math.random(),
-          size: Math.random() * 1.5 + 0.3,
-          alpha: Math.random() * 0.8 + 0.2,
-          speed: Math.random() * 0.5 + 0.1,
-        }));
-
-        function resize() {
-          const rect = canvas.getBoundingClientRect();
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-          width = rect.width;
-          height = rect.height;
-
-          canvas.width = width * dpr;
-          canvas.height = height * dpr;
-
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-
-        window.addEventListener("resize", resize);
-        resize();
-
-        function draw(time) {
-          ctx.clearRect(0, 0, width, height);
-
-          const mobile = width < 650;
-          const cx = width * (mobile ? 0.52 : 0.67);
-          const cy = height * 0.5;
-
-          const scale = Math.min(width / 1100, height / 650, 1.15);
-          const rx = 190 * scale;
-          const ry = 65 * scale;
-
-          rotation += velocity;
-          if (!dragging) {
-            rotation += 0.0025;
-            velocity *= 0.96;
-          }
-
-          // Étoiles en arrière-plan
-          stars.forEach((star) => {
-            const twinkle = 0.5 + Math.sin(time * 0.001 * star.speed + star.x * 20) * 0.35;
-
-            ctx.fillStyle = `rgba(255,255,255,${star.alpha * twinkle})`;
-            ctx.beginPath();
-            ctx.arc(star.x * width, star.y * height, star.size, 0, Math.PI * 2);
-            ctx.fill();
-          });
-
-          // Halo lumineux
-          const halo = ctx.createRadialGradient(cx, cy, 25 * scale, cx, cy, 300 * scale);
-          halo.addColorStop(0, "rgba(35,45,90,0.08)");
-          halo.addColorStop(0.45, "rgba(40,75,180,0.12)");
-          halo.addColorStop(0.7, "rgba(220,40,55,0.08)");
-          halo.addColorStop(1, "rgba(0,0,0,0)");
-
-          ctx.fillStyle = halo;
-          ctx.fillRect(0, 0, width, height);
-
-          // Disque d'accrétion
-          ctx.save();
-          ctx.translate(cx, cy);
-          ctx.rotate(rotation);
-          ctx.scale(1, 0.38);
-
-          const colors = [
-            "rgba(255,65,75,0.0)",
-            "rgba(255,65,75,0.85)",
-            "rgba(255,155,65,0.95)",
-            "rgba(255,220,145,0.9)",
-            "rgba(65,115,255,0.95)",
-            "rgba(45,75,220,0.1)",
-          ];
-
-          for (let i = 0; i < 7; i++) {
-            ctx.beginPath();
-            ctx.ellipse(0, 0, rx + i * 9 * scale, ry + i * 9 * scale, 0, 0, Math.PI * 2);
-
-            const gradient = ctx.createLinearGradient(-rx, 0, rx, 0);
-            gradient.addColorStop(0, colors[4]);
-            gradient.addColorStop(0.25, colors[2]);
-            gradient.addColorStop(0.5, colors[3]);
-            gradient.addColorStop(0.75, colors[1]);
-            gradient.addColorStop(1, colors[5]);
-
-            ctx.strokeStyle = gradient;
-            ctx.globalAlpha = 0.17 + i * 0.045;
-            ctx.lineWidth = (10 - i) * scale;
-            ctx.stroke();
-          }
-
-          // Particules sur le disque
-          for (let i = 0; i < 100; i++) {
-            const angle = (i / 100) * Math.PI * 2 + time * 0.0003;
-            const distance = rx + Math.sin(i * 13) * 25 * scale;
-            const x = Math.cos(angle) * distance;
-            const y = Math.sin(angle) * distance;
-
-            ctx.globalAlpha = 0.3 + Math.sin(angle * 4) * 0.25;
-            ctx.fillStyle = i % 3 === 0 ? "#ff9d55" : i % 2 === 0 ? "#ff4558" : "#6489ff";
-
-            ctx.beginPath();
-            ctx.arc(x, y, (1 + (i % 3)) * scale, 0, Math.PI * 2);
-            ctx.fill();
-          }
-
-          ctx.restore();
-          ctx.globalAlpha = 1;
-
-          // Ombre centrale
-          const core = ctx.createRadialGradient(cx, cy, 5 * scale, cx, cy, 100 * scale);
-          core.addColorStop(0, "#000000");
-          core.addColorStop(0.72, "#020207");
-          core.addColorStop(0.9, "#090b15");
-          core.addColorStop(1, "rgba(30,40,80,0)");
-
-          ctx.fillStyle = core;
-          ctx.beginPath();
-          ctx.arc(cx, cy, 105 * scale, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Contour lumineux
-          ctx.beginPath();
-          ctx.ellipse(cx, cy, 105 * scale, 38 * scale, 0, 0, Math.PI * 2);
-          ctx.strokeStyle = "rgba(120,145,255,0.22)";
-          ctx.lineWidth = 2 * scale;
-          ctx.stroke();
-
-          requestAnimationFrame(draw);
-        }
-
-        canvas.addEventListener("pointerdown", (event) => {
-          dragging = true;
-          lastX = event.clientX;
-          canvas.setPointerCapture(event.pointerId);
-        });
-
-        canvas.addEventListener("pointermove", (event) => {
-          if (!dragging) return;
-
-          const difference = event.clientX - lastX;
-          rotation += difference * 0.008;
-          velocity = difference * 0.0004;
-          lastX = event.clientX;
-        });
-
-        function stopDragging() {
-          dragging = false;
-        }
-
-        canvas.addEventListener("pointerup", stopDragging);
-        canvas.addEventListener("pointercancel", stopDragging);
-        canvas.addEventListener("lostpointercapture", stopDragging);
-
-        requestAnimationFrame(draw);
-      }
-    </script>
-  </body>
-</html>
-
-<style>
-  :root {
-    color-scheme: dark;
-    --bg: #08080c;
-    --panel: #111117;
-    --white: #f5f3f5;
-    --muted: #92919b;
-    --red: #fa303f;
-    --blue: #345cff;
-    --cyan: #27d6cf;
-    font-family: "Space Grotesk", sans-serif;
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--white);
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .header {
-    height: 82px;
-    padding: 0 6%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid #ffffff14;
-    position: relative;
-    z-index: 5;
-    background: #08080cf2;
-  }
-
-  .brand img {
-    width: 110px;
-    height: 58px;
-    object-fit: contain;
-  }
-
-  nav {
-    display: flex;
-    gap: 32px;
-  }
-
-  nav a,
-  .spotify-top,
-  .all-music {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-  }
-
-  nav a {
-    color: #b8b6c0;
-    transition: color 0.2s;
-  }
-
-  nav a:hover,
-  .all-music:hover {
-    color: var(--cyan);
-  }
-
-  .spotify-top {
-    border: 1px solid #ffffff45;
-    padding: 12px 17px;
-  }
-
-  .spotify-top:hover {
-    border-color: var(--red);
-  }
-
-  /* HERO */
-  .hero {
-    position: relative;
-    min-height: 650px;
-    height: min(78vw, 780px);
-    max-height: 850px;
-    padding: 0;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-    isolation: isolate;
-    background: radial-gradient(ellipse at 70% 50%, #101522 0%, #08080c 55%);
-    border-bottom: 1px solid #ffffff14;
-  }
-
-  #blackhole {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    cursor: grab;
-    touch-action: pan-y;
-  }
-
-  #blackhole:active {
-    cursor: grabbing;
-  }
-
-  .hero-vignette {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(
-      90deg,
-      #08080c 0%,
-      transparent 30%,
-      transparent 80%,
-      #08080c 100%
-    );
-  }
-
-  .blackhole-title {
-    position: absolute;
-    z-index: 2;
-    left: 67%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    margin: 0;
-    font: 900 clamp(48px, 9vw, 125px)/0.9 "Barlow Condensed", sans-serif;
-    letter-spacing: -3px;
-    color: #f5f3f5;
-    text-shadow: 0 0 30px #ffffff35;
-    pointer-events: none;
-  }
-
-  .drag-hint {
-    position: absolute;
-    bottom: 25px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 9px;
-    letter-spacing: 2px;
-    color: #92919b;
-  }
-
-  /* SECTIONS */
-  .section {
-    padding: 90px 8%;
-  }
-
-  .eyebrow {
-    color: var(--cyan);
-    font-size: 10px;
-    letter-spacing: 3px;
-    font-weight: 700;
-  }
-
-  h1,
-  h2,
-  h3 {
-    margin: 0;
-  }
-
-  .section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    margin-bottom: 36px;
-    gap: 20px;
-  }
-
-  .section h2 {
-    font: 800 clamp(43px, 7vw, 75px)/0.95 "Barlow Condensed", sans-serif;
-    letter-spacing: -1px;
-    margin-top: 15px;
-  }
-
-  .section h2 span {
-    color: var(--red);
-  }
-
-  .all-music {
-    color: var(--white);
-    border-bottom: 1px solid var(--blue);
-    padding-bottom: 8px;
-  }
-
-  /* DISCOGRAPHIE */
-  .track-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 20px;
-  }
-
-  .track-card {
-    min-width: 0;
-  }
-
-  .cover-link {
-    display: block;
-    position: relative;
-    overflow: hidden;
-    background: var(--panel);
-  }
-
-  .cover-link img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1;
-    object-fit: cover;
-    transition: transform 0.35s, filter 0.35s;
-  }
-
-  .cover-link:hover img {
-    transform: scale(1.045);
-    filter: brightness(0.65);
-  }
-
-  .play {
-    position: absolute;
-    right: 13px;
-    bottom: 13px;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: var(--cyan);
-    color: #08080c;
-    display: grid;
-    place-items: center;
-    opacity: 0;
-    transform: translateY(8px);
-    transition: 0.25s;
-  }
-
-  .cover-link:hover .play {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .track-number {
-    position: absolute;
-    top: 10px;
-    left: 11px;
-    font-size: 10px;
-    color: white;
-  }
-
-  .track-info {
-    padding: 15px 1px;
-  }
-
-  .track-info h3 {
-    font: 800 25px "Barlow Condensed", sans-serif;
-    letter-spacing: 1px;
-  }
-
-  .track-info a {
-    display: inline-block;
-    margin-top: 9px;
-    font-size: 9px;
-    letter-spacing: 1px;
-    color: var(--muted);
-  }
-
-  .track-info a:hover {
-    color: var(--cyan);
-  }
-
-  /* BIOGRAPHIE */
-  .bio-section {
-    position: relative;
-    overflow: hidden;
-    padding: 115px 8%;
-    border-top: 1px solid #ffffff12;
-    border-bottom: 1px solid #ffffff12;
-    background:
-      radial-gradient(ellipse at 5% 50%, rgba(52, 92, 255, .13), transparent 42%),
-      radial-gradient(ellipse at 95% 50%, rgba(250, 48, 63, .12), transparent 42%),
-      #0a0a10;
-  }
-
-  .bio-container {
-    max-width: 1000px;
-    margin: auto;
-  }
-
-  .bio-heading {
-    margin-bottom: 55px;
-  }
-
-  .bio-eyebrow {
-    color: var(--cyan);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 4px;
-  }
-
-  .bio-heading h2 {
-    margin-top: 17px;
-    color: var(--white);
-    font: 900 clamp(43px, 7vw, 76px)/.95 "Barlow Condensed", sans-serif;
-    letter-spacing: -1px;
-  }
-
-  .bio-heading h2 span {
-    color: var(--red);
-  }
-
-  .bio-line {
-    width: 65px;
-    height: 3px;
-    margin-top: 25px;
-    background: linear-gradient(90deg, var(--red), var(--blue));
-  }
-
-  .bio-content {
-    max-width: 790px;
-  }
-
-  .bio-content p {
-    color: #aaa9b7;
-    font-size: 15px;
-    line-height: 2;
-    margin: 0 0 25px;
-  }
-
-  .bio-content strong {
-    color: var(--white);
-    font-weight: 600;
-  }
-
-  .bio-content .bio-quote {
-    color: var(--white);
-    font: 700 clamp(23px, 4vw, 35px) "Barlow Condensed", sans-serif;
-    letter-spacing: 1px;
-    margin-bottom: 35px;
-  }
-
-  .bio-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin-top: 65px;
-    padding-top: 20px;
-    border-top: 1px solid #ffffff18;
-    color: #777684;
-    font-size: 9px;
-    letter-spacing: 2px;
-  }
-
-  .bio-footer span:first-child {
-    color: var(--white);
-    font: 900 22px "Barlow Condensed", sans-serif;
-    letter-spacing: 2px;
-  }
-
-  /* CONTACT */
-  .contact-section {
-    position: relative;
-    overflow: hidden;
-    padding: 110px 20px;
-    text-align: center;
-    border-top: 1px solid #ffffff14;
-    background:
-      radial-gradient(ellipse at 20% 50%, rgba(49, 67, 135, .12), transparent 45%),
-      radial-gradient(ellipse at 85% 50%, rgba(135, 42, 75, .10), transparent 45%);
-  }
-
-  .contact-label {
-    color: #9996b5;
-    font-size: 10px;
-    letter-spacing: 5px;
-  }
-
-  .contact-section h2 {
-    margin: 16px 0;
-    color: var(--white);
-    font-size: clamp(38px, 6vw, 65px);
-    letter-spacing: 3px;
-  }
-
-  .contact-section p {
-    color: #9694a5;
-    font-size: 14px;
-    margin-bottom: 35px;
-  }
-
-  .contact-email {
-    display: inline-flex;
-    align-items: center;
-    gap: 25px;
-    padding: 18px 24px;
-    border: 1px solid rgba(160, 150, 205, .25);
-    border-radius: 10px;
-    color: var(--white);
-    text-decoration: none;
-    font-size: clamp(14px, 3vw, 19px);
-    transition: .3s ease;
-  }
-
-  .contact-email:hover {
-    border-color: #8e82d9;
-    box-shadow: 0 0 25px rgba(107, 91, 190, .16);
-    transform: translateY(-3px);
-  }
-
-  .contact-arrow {
-    color: #b7a9f5;
-  }
-
-  .contact-socials {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    margin-top: 35px;
-    flex-wrap: wrap;
-  }
-
-  .contact-socials a {
-    color: #9290a6;
-    font-size: 10px;
-    letter-spacing: 3px;
-    text-decoration: none;
-    transition: color .3s;
-  }
-
-  .contact-socials a:hover {
-    color: var(--white);
-  }
-
-  /* FOOTER */
-  footer {
-    min-height: 95px;
-    border-top: 1px solid #ffffff14;
-    padding: 20px 8%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    color: var(--muted);
-    font-size: 10px;
-    letter-spacing: 1px;
-  }
-
-  footer img {
-    width: 85px;
-    height: 45px;
-    object-fit: contain;
-  }
-
-  footer a:hover {
-    color: var(--cyan);
-  }
-
-  /* RESPONSIVE */
-  @media (max-width: 850px) {
-    .header {
-      padding: 0 4%;
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050509" />
+  <meta name="description" content="L'VOID — Artiste rap originaire de Rabat. Entrez dans son univers musical." />
+  <title>L'VOID — Enter The Universe</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,900&family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & LUXURY-BRUTALIST COSMOS RESET
+       ========================================================================== */
+    :root {
+      --bg: #040409;
+      --bg-elevated: #090913;
+      --surface: #0e0e19;
+      --white: #f5f4f4;
+      --muted: #8a8a9c;
+      --red: #ff304c;
+      --blue: #416dff;
+      --violet: #8b5cf6;
+      --orange: #ff8a36;
+      --spotify: #1ed760;
+      --line: rgba(255, 255, 255, 0.11);
+      --line-strong: rgba(255, 255, 255, 0.25);
+      --display: "Barlow Condensed", Impact, sans-serif;
+      --body: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "JetBrains Mono", monospace;
     }
 
-    nav {
-      gap: 14px;
+    *, *::before, *::after {
+      box-sizing: border-box;
     }
 
-    nav a {
-      font-size: 9px;
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+      background: var(--bg);
     }
 
-    .track-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--body);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    .section {
-      padding: 70px 5%;
-    }
-  }
-
-  @media (max-width: 650px) {
-    .hero {
-      min-height: 500px;
-      height: 75vh;
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
-    .blackhole-title {
-      left: 52%;
-      font-size: 65px;
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
     }
 
-    .hero-vignette {
-      background: linear-gradient(
-        180deg,
-        #08080c22,
-        transparent 35%,
-        transparent 75%,
-        #08080c
-      );
-    }
-  }
-
-  @media (max-width: 600px) {
-    .bio-section {
-      padding: 80px 6%;
+    img, svg {
+      display: block;
+      max-width: 100%;
     }
 
-    .bio-heading {
-      margin-bottom: 38px;
+    ::selection {
+      background: var(--red);
+      color: #ffffff;
     }
 
-    .bio-content p {
-      font-size: 14px;
-      line-height: 1.9;
-    }
-
-    .bio-footer {
+    /* ==========================================================================
+       2. COSMIC FREQUENCY BOOT PRELOADER & MAGNETIC CROSSHAIR CURSOR
+       ========================================================================== */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: #040408;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       gap: 18px;
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s ease;
     }
-  }
 
-  @media (max-width: 560px) {
-    .header {
-      height: auto;
-      min-height: 75px;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 10px 5%;
+    .preloader.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .preloader-code {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .preloader-code span {
+      color: var(--red);
+    }
+
+    .preloader-bar {
+      width: min(260px, 70vw);
+      height: 2px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .preloader-fill {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--red), var(--orange), var(--blue));
+      transform: scaleX(0);
+      transform-origin: left;
+      animation: bootSweep 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes bootSweep {
+      to { transform: scaleX(1); }
+    }
+
+    .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 190;
+      transform: translate(-50%, -50%);
+      transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background 0.25s ease, opacity 0.25s ease;
+      opacity: 0;
+      mix-blend-mode: difference;
+    }
+
+    .cursor-ring.active {
+      width: 58px;
+      height: 58px;
+      border-color: var(--red);
+      background: rgba(255, 48, 76, 0.14);
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .cursor-ring { display: none !important; }
+    }
+
+    /* ==========================================================================
+       3. GLOBAL FILM GRAIN, SCROLL TELEMETRY & AMBIENT NEBULAE
+       ========================================================================== */
+    .noise {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      pointer-events: none;
+      opacity: 0.036;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--red), var(--orange), var(--blue));
+      transform: scaleX(0);
+      transform-origin: left;
+      z-index: 120;
+      pointer-events: none;
+      box-shadow: 0 0 14px rgba(255, 48, 76, 0.75);
+    }
+
+    .ambient {
+      position: fixed;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      filter: blur(175px);
+      opacity: 0.09;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ambient-red {
+      background: var(--red);
+      top: 12%;
+      left: -220px;
+    }
+
+    .ambient-blue {
+      background: var(--blue);
+      bottom: 6%;
+      right: -220px;
+    }
+
+    .grid-rails {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 6%;
+      opacity: 0.25;
+    }
+
+    .grid-rails span {
+      width: 1px;
+      height: 100%;
+      background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.08) 20%, rgba(255, 255, 255, 0.08) 80%, transparent);
+    }
+
+    /* ==========================================================================
+       4. GLASSMORPHIC FLOATING HEADER & AMBIENT AUDIO TOGGLE
+       ========================================================================== */
+    .topbar {
+      height: 82px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 75;
+      padding: 0 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      transition: background 0.35s ease, backdrop-filter 0.35s ease, border-color 0.35s ease, height 0.35s ease;
+    }
+
+    .topbar.scrolled {
+      height: 70px;
+      background: rgba(4, 4, 9, 0.82);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      border-bottom-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      z-index: 85;
+    }
+
+    .brand-emblem {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(4, 4, 9, 0.92));
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .brand:hover .brand-emblem {
+      border-color: var(--red);
+      transform: scale(1.04);
     }
 
     .brand img {
-      width: 82px;
-    }
-
-    nav {
-      order: 3;
       width: 100%;
-      justify-content: space-between;
-      padding: 10px 0 4px;
+      height: 100%;
+      object-fit: contain;
     }
 
-    .spotify-top {
-      padding: 9px 11px;
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .brand-wordmark strong {
+      font-family: var(--display);
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-wordmark strong span {
+      color: var(--red);
+    }
+
+    .brand-wordmark small {
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .desktop-nav a {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 2.2px;
+      font-weight: 500;
+      color: #c2c2ce;
+      position: relative;
+      padding: 6px 0;
+      transition: color 0.25s ease;
+    }
+
+    .desktop-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, var(--red), var(--orange));
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .desktop-nav a:hover {
+      color: #ffffff;
+    }
+
+    .desktop-nav a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sound-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 1.8px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 11px 14px;
+      background: rgba(14, 14, 25, 0.65);
+      color: #c6c6d4;
+      backdrop-filter: blur(10px);
+      transition: border-color 0.25s, color 0.25s, background 0.25s;
+    }
+
+    .sound-toggle:hover,
+    .sound-toggle.playing {
+      border-color: var(--orange);
+      color: #ffffff;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+
+    .eq-bars i {
+      display: block;
+      width: 2px;
+      height: 4px;
+      background: var(--orange);
+      transition: height 0.2s ease;
+    }
+
+    .sound-toggle.playing .eq-bars i:nth-child(1) { animation: eqBounce 0.6s infinite alternate; }
+    .sound-toggle.playing .eq-bars i:nth-child(2) { animation: eqBounce 0.45s 0.15s infinite alternate; }
+    .sound-toggle.playing .eq-bars i:nth-child(3) { animation: eqBounce 0.55s 0.3s infinite alternate; }
+
+    @keyframes eqBounce {
+      from { height: 3px; }
+      to { height: 11px; }
+    }
+
+    .header-spotify {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 11px 17px;
+      background: rgba(14, 14, 25, 0.65);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .header-spotify:hover {
+      background: var(--white);
+      color: #040409;
+      border-color: var(--white);
+      box-shadow: 0 0 28px rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .spotify-dot,
+    .featured-label span,
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--spotify);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--spotify);
+      flex-shrink: 0;
+    }
+
+    .arrow {
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(11, 11, 18, 0.85);
+      backdrop-filter: blur(10px);
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      z-index: 85;
+      padding: 0;
+    }
+
+    .menu-toggle-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: #ffffff;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .menu-toggle.active span:first-child {
+      transform: translateY(3.75px) rotate(45deg);
+    }
+
+    .menu-toggle.active span:last-child {
+      transform: translateY(-3.75px) rotate(-45deg);
+    }
+
+    /* Fullscreen Editorial Mobile Overlay */
+    .mobile-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(4, 4, 9, 0.96);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 108px 8% 44px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    .mobile-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-overlay-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mobile-overlay-links a {
+      font-family: var(--display);
+      font-size: clamp(44px, 12vw, 68px);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -1px;
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      transform: translateY(24px);
+      opacity: 0;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, color 0.25s ease;
+    }
+
+    .mobile-overlay.open .mobile-overlay-links a {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .mobile-overlay.open .mobile-overlay-links a:nth-child(1) { transition-delay: 0.05s; }
+    .mobile-overlay.open .mobile-overlay-links a:nth-child(2) { transition-delay: 0.1s; }
+    .mobile-overlay.open .mobile-overlay-links a:nth-child(3) { transition-delay: 0.15s; }
+    .mobile-overlay.open .mobile-overlay-links a:nth-child(4) { transition-delay: 0.2s; }
+    .mobile-overlay.open .mobile-overlay-links a:nth-child(5) { transition-delay: 0.25s; }
+
+    .mobile-overlay-links a span {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--red);
+      letter-spacing: 2px;
+    }
+
+    .mobile-overlay-links a:hover {
+      color: var(--red);
+    }
+
+    .mobile-overlay-footer {
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mobile-overlay-socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #c8c8d2;
+    }
+
+    .mobile-overlay-coords {
+      font-family: var(--mono);
       font-size: 9px;
+      letter-spacing: 2.5px;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       5. HERO REDESIGN: FOREGROUND BLACK HOLE ON TOP + GALAXY L'VOID UNDERNEATH
+       ========================================================================== */
+    .hero {
+      min-height: 100svh;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 132px 6% 74px;
+      background:
+        radial-gradient(ellipse 80% 55% at 50% 34%, rgba(76, 48, 175, 0.24), transparent 65%),
+        radial-gradient(ellipse 65% 45% at 50% 72%, rgba(255, 48, 76, 0.14), transparent 65%),
+        radial-gradient(circle at 20% 25%, rgba(65, 109, 255, 0.16), transparent 50%),
+        #030308;
+    }
+
+    /* Full-Hero Deep Galaxy Starfield & Nebula Canvas */
+    #galaxy-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      opacity: 0.11;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 84px 84px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
+    }
+
+    .hero-topline {
+      position: absolute;
+      top: 96px;
+      left: 6%;
+      right: 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      color: #8c8ca0;
+      font-size: 9px;
+      letter-spacing: 2.2px;
+      z-index: 7;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .topline-center {
+      color: #d0d0de;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topline-center::before,
+    .topline-center::after {
+      content: "";
+      width: 14px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* FOREGROUND CENTERPIECE: RELATIVISTIC BLACK HOLE STAGE (TOP/CENTER) */
+    .blackhole-stage {
+      position: relative;
+      z-index: 6;
+      width: min(940px, 96vw);
+      height: clamp(320px, 44vh, 460px);
+      margin: 4px auto -28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #blackhole {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: pan-y;
+    }
+
+    .stage-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .stage-ring-one {
+      width: min(440px, 76vw);
+      aspect-ratio: 1;
+    }
+
+    .stage-ring-two {
+      width: min(560px, 92vw);
+      aspect-ratio: 1;
+      border-style: dashed;
+      opacity: 0.45;
+      animation: slowSpin 90s linear infinite;
+    }
+
+    @keyframes slowSpin {
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    .orbit-label {
+      position: absolute;
+      font-family: var(--mono);
+      color: rgba(255, 255, 255, 0.46);
+      font-size: 8px;
+      letter-spacing: 3px;
+      pointer-events: none;
+    }
+
+    .orbit-label-one {
+      top: 10%;
+      right: 8%;
+    }
+
+    .orbit-label-two {
+      bottom: 16%;
+      left: 8%;
+    }
+
+    .center-mark {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      pointer-events: none;
+    }
+
+    .stage-hud-pill {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 8;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(6, 6, 14, 0.76);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: 2.4px;
+      color: #c8c8da;
+      white-space: nowrap;
+    }
+
+    .stage-hud-pill i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 10px var(--orange);
+      display: inline-block;
+    }
+
+    /* Orbital Canvas Hover Tooltip */
+    .orbit-tooltip {
+      position: absolute;
+      z-index: 15;
+      pointer-events: none;
+      padding: 10px 14px;
+      background: rgba(5, 5, 11, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.82);
+      transform: translate(-50%, -125%);
+      opacity: 0;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .orbit-tooltip.visible {
+      opacity: 1;
+      transform: translate(-50%, -135%);
+    }
+
+    .orbit-tooltip-num {
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: 2px;
+      color: var(--red);
+      display: block;
+    }
+
+    .orbit-tooltip-title {
+      font-family: var(--display);
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      line-height: 1.05;
+      display: block;
+    }
+
+    .orbit-tooltip-cta {
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: 1.8px;
+      color: var(--spotify);
+      display: block;
+      margin-top: 3px;
+    }
+
+    /* UNDERNEATH BLACK HOLE: MONUMENTAL COSMIC GALAXY L'VOID TYPOGRAPHY */
+    .hero-galaxy-stack {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-top: 0;
+    }
+
+    .eyebrow,
+    .section-kicker {
+      font-family: var(--mono);
+      color: #c2c2d4;
+      font-size: 10px;
+      letter-spacing: 3px;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+
+    .section-kicker span {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      padding: 6px 14px;
+      background: rgba(8, 8, 18, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      margin: 0 0 8px;
+    }
+
+    .live-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      animation: livePulse 1.8s infinite;
+    }
+
+    @keyframes livePulse {
+      50% {
+        opacity: 0.3;
+        box-shadow: 0 0 3px var(--spotify);
+      }
+    }
+
+    /* Ultra-Stylized Galaxy Title Container */
+    .galaxy-title-stage {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 24px;
+      margin: 2px 0 12px;
+    }
+
+    /* Cosmic Nebula Aura Behind "L'VOID" */
+    .galaxy-aura {
+      position: absolute;
+      inset: 12% 6%;
+      background:
+        radial-gradient(ellipse at 30% 50%, rgba(255, 48, 76, 0.42), transparent 60%),
+        radial-gradient(ellipse at 70% 50%, rgba(65, 109, 255, 0.48), transparent 60%),
+        radial-gradient(ellipse at 50% 50%, rgba(155, 92, 246, 0.38), transparent 70%);
+      filter: blur(34px);
+      z-index: 0;
+      pointer-events: none;
+      animation: nebulaPulse 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes nebulaPulse {
+      0% { transform: scale(0.96); opacity: 0.78; }
+      100% { transform: scale(1.06); opacity: 1; }
+    }
+
+    /* Orbiting Galaxy Ring Framing the L'VOID Letters */
+    .galaxy-title-ring {
+      position: absolute;
+      width: 112%;
+      height: 58%;
+      border: 1px solid rgba(190, 205, 255, 0.22);
+      border-radius: 50%;
+      transform: rotate(-4deg);
+      pointer-events: none;
+      z-index: 1;
+      box-shadow: 0 0 28px rgba(65, 109, 255, 0.2), inset 0 0 22px rgba(255, 48, 76, 0.16);
+    }
+
+    .galaxy-title-ring::before,
+    .galaxy-title-ring::after {
+      content: "✦";
+      position: absolute;
+      font-size: 12px;
+      color: #ffffff;
+      text-shadow: 0 0 12px #ffffff, 0 0 24px var(--blue);
+    }
+
+    .galaxy-title-ring::before {
+      top: -8px;
+      left: 16%;
+    }
+
+    .galaxy-title-ring::after {
+      bottom: -8px;
+      right: 16%;
+      color: var(--orange);
+      text-shadow: 0 0 12px var(--orange);
+    }
+
+    /* Embedded Starlight & Nebula Galaxy Text Fill */
+    .hero h1.galaxy-wordmark {
+      position: relative;
+      z-index: 2;
+      font-family: var(--display);
+      font-size: clamp(96px, 16vw, 224px);
+      line-height: 0.78;
+      letter-spacing: -6px;
+      font-weight: 900;
+      margin: 0;
+      white-space: nowrap;
+      color: transparent;
+      background-image:
+        radial-gradient(circle 1.5px at 14% 28%, #ffffff 95%, transparent 100%),
+        radial-gradient(circle 2px at 26% 68%, #ffffff 95%, transparent 100%),
+        radial-gradient(circle 1.2px at 39% 22%, #dbe6ff 95%, transparent 100%),
+        radial-gradient(circle 2.2px at 52% 46%, #ffffff 95%, transparent 100%),
+        radial-gradient(circle 1.4px at 64% 74%, #ffd6e0 95%, transparent 100%),
+        radial-gradient(circle 2px at 78% 30%, #ffffff 95%, transparent 100%),
+        radial-gradient(circle 1.5px at 88% 64%, #c4d4ff 95%, transparent 100%),
+        linear-gradient(
+          115deg,
+          #ffffff 0%,
+          #d2dcff 18%,
+          #7b61ff 36%,
+          #ff304c 54%,
+          #ff8a36 68%,
+          #416dff 84%,
+          #ffffff 100%
+        );
+      background-size:
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        240% 240%;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.24);
+      filter: drop-shadow(0 0 26px rgba(105, 125, 255, 0.42)) drop-shadow(0 12px 38px rgba(0, 0, 0, 0.9));
+      animation: galaxyShift 8s ease-in-out infinite alternate;
+      transition: transform 0.35s ease;
+    }
+
+    .galaxy-title-stage:hover h1.galaxy-wordmark {
+      animation: galaxyShift 8s ease-in-out infinite alternate, subtleGlitch 0.35s steps(2, end);
+    }
+
+    @keyframes galaxyShift {
+      0% {
+        background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0% 50%;
+      }
+      100% {
+        background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 100% 50%;
+      }
+    }
+
+    @keyframes subtleGlitch {
+      0% { transform: translate(0, 0); }
+      33% { transform: translate(2px, -1px); }
+      66% { transform: translate(-2px, 1px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    .hero-subtitle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      color: #dcdce8;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .hero-subtitle i {
+      color: var(--orange);
+      font-style: normal;
+    }
+
+    .hero-description {
+      margin: 16px auto 0;
+      font-family: var(--mono);
+      color: #9e9eb2;
+      font-size: 10.5px;
+      line-height: 1.85;
+      letter-spacing: 3px;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 15px 24px;
+      background: var(--white);
+      color: #040409;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 2.2px;
+      font-weight: 700;
+      transition: background 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+
+    .hero-cta:hover {
+      background: var(--red);
+      color: #ffffff;
+      transform: translateY(-3px);
+      box-shadow: 0 14px 36px rgba(255, 48, 76, 0.42);
+    }
+
+    .hero-cta span {
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .hero-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: #d2d2e0;
+      padding: 10px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(10, 10, 20, 0.65);
+      backdrop-filter: blur(10px);
+      transition: border-color 0.3s, color 0.3s, background 0.3s;
+    }
+
+    .hero-secondary:hover {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .play-circle {
+      width: 24px;
+      height: 24px;
+      border: 1px solid rgba(30, 215, 96, 0.55);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--spotify);
+      font-size: 8px;
+      padding-left: 2px;
+      transition: background 0.3s, color 0.3s, border-color 0.3s;
+    }
+
+    .hero-secondary:hover .play-circle {
+      background: var(--spotify);
+      color: #040409;
+      border-color: var(--spotify);
+    }
+
+    .hero-side-text {
+      position: absolute;
+      right: 2%;
+      top: 40%;
+      writing-mode: vertical-rl;
+      font-family: var(--mono);
+      font-size: 7.5px;
+      letter-spacing: 3.5px;
+      color: rgba(255, 255, 255, 0.24);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .hero-index {
+      position: absolute;
+      left: 2.2%;
+      top: 50%;
+      transform: translateY(-50%);
+      writing-mode: vertical-rl;
+      font-family: var(--mono);
+      color: rgba(255, 255, 255, 0.26);
+      letter-spacing: 4px;
+      font-size: 8.5px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .hero-bottom {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-family: var(--mono);
+      color: #8b8b9e;
+      font-size: 8.5px;
+      letter-spacing: 2.5px;
+      z-index: 6;
+    }
+
+    .scroll-line {
+      width: 72px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.22);
+      overflow: hidden;
+    }
+
+    .scroll-line span {
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--red);
+      animation: scrollLine 2.1s infinite ease-in-out;
+    }
+
+    @keyframes scrollLine {
+      from { transform: translateX(-32px); }
+      to { transform: translateX(84px); }
+    }
+
+    .hero-coordinate {
+      margin-left: auto;
+      color: #c2c2d0;
+    }
+
+    /* ==========================================================================
+       6. DUAL-BAND ANGLED KINETIC TICKER
+       ========================================================================== */
+    .ticker-stack {
+      position: relative;
+      z-index: 8;
+      margin: -6px 0 10px;
+    }
+
+    .ticker {
+      background: #f2f1ef;
+      color: #07070b;
+      overflow: hidden;
+      padding: 16px 0;
+      transform: rotate(-1.1deg) scale(1.03);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .ticker-secondary {
+      background: var(--red);
+      color: #ffffff;
+      padding: 10px 0;
+      transform: rotate(0.8deg) scale(1.03);
+      margin-top: -6px;
+      border-top: 1px solid rgba(0, 0, 0, 0.25);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+    }
+
+    .ticker-track {
+      width: max-content;
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      animation: ticker 26s linear infinite;
+      font-family: var(--display);
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .ticker-secondary .ticker-track {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      animation: tickerReverse 32s linear infinite;
+    }
+
+    .ticker:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    .ticker-track i {
+      color: var(--red);
+      font-size: 17px;
+      font-style: normal;
+    }
+
+    .ticker-secondary .ticker-track i {
+      color: #040409;
+      font-size: 12px;
+    }
+
+    @keyframes ticker {
+      to { transform: translateX(-50%); }
+    }
+
+    @keyframes tickerReverse {
+      from { transform: translateX(-50%); }
+      to { transform: translateX(0); }
+    }
+
+    /* ==========================================================================
+       7. SHARED EDITORIAL SECTION HEADERS & REVEAL ANIMATIONS
+       ========================================================================== */
+    .section-pad {
+      padding: 140px 10%;
+      position: relative;
+      z-index: 3;
     }
 
     .section-heading {
-      align-items: flex-start;
-      flex-direction: column;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 36px;
+      margin-bottom: 68px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line);
     }
 
-    .track-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 17px 12px;
+    .section-heading h2,
+    .discography-heading h3 {
+      font-family: var(--display);
+      font-size: clamp(56px, 7.8vw, 116px);
+      line-height: 0.84;
+      font-weight: 900;
+      letter-spacing: -2px;
+      margin: 14px 0 0;
+      text-transform: uppercase;
     }
 
-    .track-info h3 {
-      font-size: 22px;
+    .section-heading h2 span,
+    .discography-heading h3 span {
+      background: linear-gradient(92deg, #ffffff 18%, var(--red) 72%, var(--blue) 100%);
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
     }
 
-    .play {
+    .section-side-note {
+      font-family: var(--mono);
+      color: var(--muted);
+      font-size: 9.5px;
+      line-height: 2.1;
+      letter-spacing: 2.5px;
+      text-align: right;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
       opacity: 1;
-      transform: none;
-      width: 35px;
-      height: 35px;
+      transform: translateY(0);
     }
 
-    footer {
-      padding: 18px 5%;
+    /* ==========================================================================
+       8. TELEMETRY & IMPACT SECTION (50K+ STREAMS EXECUTIVE METRICS)
+       ========================================================================== */
+    .metrics-section {
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255, 48, 76, 0.08), transparent 46%),
+        radial-gradient(circle at 82% 75%, rgba(65, 109, 255, 0.09), transparent 46%),
+        rgba(7, 7, 13, 0.92);
     }
-  }
 
-  @media (max-width: 500px) {
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr 1fr;
+      gap: 20px;
+    }
+
+    .metric-card {
+      padding: 36px 30px;
+      background: linear-gradient(155deg, rgba(16, 16, 28, 0.92), rgba(8, 8, 15, 0.96));
+      border: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 250px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .metric-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 255, 255, 0.32);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.72);
+    }
+
+    .metric-card-hero {
+      border-color: rgba(255, 48, 76, 0.38);
+      background:
+        radial-gradient(circle at 90% 15%, rgba(255, 48, 76, 0.2), transparent 55%),
+        linear-gradient(155deg, rgba(20, 14, 28, 0.95), rgba(8, 8, 15, 0.98));
+    }
+
+    .metric-card-hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--red), var(--orange), var(--spotify));
+    }
+
+    .metric-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: var(--muted);
+    }
+
+    .metric-badge {
+      padding: 4px 8px;
+      background: rgba(30, 215, 96, 0.12);
+      border: 1px solid rgba(30, 215, 96, 0.38);
+      color: var(--spotify);
+      font-weight: 700;
+    }
+
+    .metric-value {
+      font-family: var(--display);
+      font-size: clamp(64px, 6.8vw, 96px);
+      font-weight: 900;
+      line-height: 0.86;
+      letter-spacing: -2px;
+      margin: 26px 0 14px;
+      color: var(--white);
+    }
+
+    .metric-card-hero .metric-value {
+      background: linear-gradient(110deg, #ffffff 25%, #ff8a36 68%, #ff304c 100%);
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+
+    .metric-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      color: #dcdce8;
+      text-transform: uppercase;
+      margin: 0 0 6px;
+    }
+
+    .metric-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .metric-sparkline {
+      width: 100%;
+      height: 36px;
+      margin-top: 18px;
+    }
+
+    .telemetry-strip {
+      margin-top: 24px;
+      padding: 16px 22px;
+      background: rgba(11, 11, 20, 0.86);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 2.2px;
+      color: #a8a8b8;
+    }
+
+    .telemetry-strip strong {
+      color: var(--white);
+    }
+
+    /* ==========================================================================
+       9. MUSIC SECTION — FEATURED RELEASE (3D TILT) & ARCHIVE GRID
+       ========================================================================== */
+    .music-section {
+      border-top: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(10, 10, 18, 0.6) 0%, rgba(4, 4, 9, 0.98) 100%);
+    }
+
+    .featured-release {
+      display: grid;
+      grid-template-columns: minmax(280px, 450px) 1fr;
+      gap: 68px;
+      align-items: center;
+      padding: 46px;
+      background: linear-gradient(135deg, rgba(16, 16, 28, 0.88), rgba(9, 9, 16, 0.94));
+      border: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .featured-release::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--red), var(--orange), var(--blue));
+      opacity: 0.75;
+    }
+
+    .featured-release:hover {
+      border-color: rgba(255, 48, 76, 0.5);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75);
+    }
+
+    .featured-cover-stage {
+      perspective: 1000px;
+      width: 100%;
+    }
+
+    .featured-cover-wrap {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out, box-shadow 0.35s ease;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.8);
+    }
+
+    .featured-glow {
+      position: absolute;
+      inset: -25%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 48, 76, 0.42), rgba(65, 109, 255, 0.28) 55%, transparent 75%);
+      filter: blur(30px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .featured-frame {
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .featured-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: relative;
+      z-index: 2;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .featured-release:hover .featured-cover {
+      transform: scale(1.04);
+    }
+
+    .cover-stamp,
+    .cover-corner {
+      position: absolute;
+      z-index: 4;
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: 2.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      background: rgba(5, 5, 9, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .cover-stamp {
+      top: 22px;
+      left: 22px;
+      line-height: 1.5;
+      color: var(--white);
+    }
+
+    .cover-corner {
+      bottom: 22px;
+      right: 22px;
+      color: var(--orange);
+    }
+
+    .featured-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .featured-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 2.5px;
+      font-weight: 700;
+      color: #e0e0ea;
+      margin: 0 0 18px;
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-transform: uppercase;
+    }
+
+    .featured-number {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--red);
+      font-weight: 700;
+      margin: 0 0 10px;
+      text-transform: uppercase;
+    }
+
+    .featured-info h3 {
+      font-family: var(--display);
+      font-size: clamp(68px, 9.5vw, 134px);
+      line-height: 0.84;
+      font-weight: 900;
+      letter-spacing: -2px;
+      margin: 0 0 24px;
+      text-transform: uppercase;
+    }
+
+    .featured-info h3 span {
+      color: var(--red);
+    }
+
+    .featured-description {
+      max-width: 470px;
+      color: #bdbdca;
+      font-size: 15.5px;
+      line-height: 1.75;
+      margin: 0 0 34px;
+    }
+
+    .listen-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 17px 26px;
+      background: var(--white);
+      color: #040409;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      transition: background 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+
+    .featured-release:hover .listen-button {
+      background: var(--red);
+      color: #ffffff;
+      transform: translateX(4px);
+      box-shadow: 0 12px 30px rgba(255, 48, 76, 0.35);
+    }
+
+    .play-symbol {
+      color: var(--spotify);
+      font-size: 10px;
+      transition: color 0.3s;
+    }
+
+    .featured-release:hover .play-symbol {
+      color: #ffffff;
+    }
+
+    .button-arrow {
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .featured-meta {
+      margin-top: 30px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      width: 100%;
+      max-width: 470px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* DISCOGRAPHY ARCHIVE GRID */
+    .discography-heading {
+      margin-top: 112px;
+      margin-bottom: 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .archive-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      background: rgba(11, 11, 19, 0.9);
+      border: 1px solid var(--line);
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .view-btn {
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 9px 14px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      text-transform: uppercase;
+      transition: all 0.25s ease;
+    }
+
+    .view-btn:hover {
+      color: var(--white);
+    }
+
+    .view-btn.active {
+      background: var(--white);
+      color: #040409;
+      border-color: var(--white);
+    }
+
+    .text-link {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: #dcdce6;
+      text-transform: uppercase;
+      padding: 10px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(14, 14, 24, 0.7);
+      transition: color 0.25s, border-color 0.25s, background 0.25s;
+    }
+
+    .text-link:hover {
+      color: #ffffff;
+      border-color: var(--red);
+      background: rgba(255, 48, 76, 0.14);
+    }
+
+    /* ==========================================================================
+       SONIC VAULT SHOWCASE (SPLIT TELEMETRY MONITOR + INTERACTIVE TRACKLIST)
+       ========================================================================== */
+    .sonic-vault {
+      display: grid;
+      grid-template-columns: minmax(300px, 410px) 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .sonic-vault.matrix-mode {
+      grid-template-columns: 1fr;
+    }
+
+    .sonic-vault.matrix-mode .vault-monitor {
+      display: none;
+    }
+
+    /* Sticky Live Track Telemetry & Visualizer Preview Card */
+    .vault-monitor {
+      position: sticky;
+      top: 104px;
+      background: linear-gradient(160deg, rgba(16, 16, 28, 0.94), rgba(7, 7, 13, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+    }
+
+    .vault-monitor::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--red), var(--orange), var(--spotify));
+    }
+
+    .monitor-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 8.5px;
+      letter-spacing: 2.2px;
+      color: var(--muted);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 12px;
+    }
+
+    .monitor-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--spotify);
+      font-weight: 700;
+    }
+
+    .monitor-status i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--spotify);
+      box-shadow: 0 0 10px var(--spotify);
+      display: inline-block;
+      animation: livePulse 1.6s infinite;
+    }
+
+    .monitor-art-frame {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #07070d;
+    }
+
+    .monitor-art-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .monitor-art-frame:hover img {
+      transform: scale(1.04);
+    }
+
+    .monitor-art-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 9px;
+      background: rgba(4, 4, 9, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-family: var(--mono);
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--white);
+    }
+
+    .monitor-art-vibe {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      padding: 5px 9px;
+      background: rgba(4, 4, 9, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 48, 76, 0.45);
+      font-family: var(--mono);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--orange);
+    }
+
+    .monitor-title-block {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .monitor-title-block h4 {
+      font-family: var(--display);
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 0.86;
+      letter-spacing: -1px;
+      margin: 0;
+      text-transform: uppercase;
+    }
+
+    .monitor-title-block span {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    /* Dynamic Waveform Visualizer */
+    .monitor-waveform {
+      height: 38px;
+      padding: 8px 10px;
+      background: rgba(4, 4, 9, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 3px;
+    }
+
+    .monitor-waveform span {
+      flex: 1;
+      height: var(--h, 40%);
+      background: linear-gradient(180deg, var(--red), var(--orange));
+      border-radius: 1px;
+      opacity: 0.85;
+      animation: wavePulse var(--d, 1.1s) ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .monitor-waveform span:nth-child(3n) {
+      background: linear-gradient(180deg, var(--blue), var(--violet));
+    }
+
+    @keyframes wavePulse {
+      0% { transform: scaleY(0.32); opacity: 0.55; }
+      100% { transform: scaleY(1); opacity: 1; }
+    }
+
+    .monitor-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .monitor-spec-box {
+      padding: 10px 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .monitor-spec-box small {
+      font-family: var(--mono);
+      font-size: 7.5px;
+      letter-spacing: 1.8px;
+      color: var(--muted);
+    }
+
+    .monitor-spec-box strong {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      color: var(--white);
+    }
+
+    .monitor-desc {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.65;
+      color: #b4b4c4;
+    }
+
+    .monitor-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      padding: 15px 18px;
+      background: var(--spotify);
+      color: #040409;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .monitor-cta:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(30, 215, 96, 0.35);
+    }
+
+    /* Interactive Tracklist Vault Rows */
+    .vault-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .vault-row {
+      display: grid;
+      grid-template-columns: 54px 72px 1fr auto auto;
+      align-items: center;
+      gap: 20px;
+      padding: 16px 22px;
+      background: linear-gradient(135deg, rgba(14, 14, 25, 0.88), rgba(8, 8, 15, 0.95));
+      border: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .vault-row::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--red), var(--orange), var(--blue));
+      transform: scaleY(0);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .vault-row:hover,
+    .vault-row.active {
+      border-color: rgba(255, 255, 255, 0.35);
+      background: linear-gradient(135deg, rgba(24, 20, 38, 0.96), rgba(10, 10, 18, 0.98));
+      transform: translateX(6px);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72);
+    }
+
+    .vault-row:hover::before,
+    .vault-row.active::before {
+      transform: scaleY(1);
+    }
+
+    .vault-cat {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--muted);
+      transition: color 0.25s;
+    }
+
+    .vault-row:hover .vault-cat,
+    .vault-row.active .vault-cat {
+      color: var(--red);
+    }
+
+    .vault-thumb {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+
+    .vault-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .vault-row:hover .vault-thumb img {
+      transform: scale(1.08);
+    }
+
+    .vault-thumb-play {
+      position: absolute;
+      inset: 0;
+      background: rgba(4, 4, 9, 0.58);
+      display: grid;
+      place-items: center;
+      color: var(--spotify);
+      font-size: 14px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .vault-row:hover .vault-thumb-play,
+    .vault-row.active .vault-thumb-play {
+      opacity: 1;
+    }
+
+    .vault-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .vault-title-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .vault-title-line h4 {
+      font-family: var(--display);
+      font-size: clamp(28px, 3vw, 38px);
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: 0.5px;
+      margin: 0;
+      text-transform: uppercase;
+    }
+
+    .vault-tag {
+      font-family: var(--mono);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 3px 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #c8c8d8;
+    }
+
+    .vault-subline {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 8.5px;
+      letter-spacing: 1.8px;
+      color: var(--muted);
+    }
+
+    .vault-subline i {
+      font-style: normal;
+      color: var(--orange);
+    }
+
+    /* Mini Row Frequency Bars */
+    .vault-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 18px;
+      padding: 0 8px;
+    }
+
+    .vault-eq span {
+      width: 2.5px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.24);
+      transition: background 0.25s ease;
+    }
+
+    .vault-row:hover .vault-eq span,
+    .vault-row.active .vault-eq span {
+      background: var(--spotify);
+      animation: rowEq 0.55s ease-in-out infinite alternate;
+    }
+
+    .vault-row:hover .vault-eq span:nth-child(2),
+    .vault-row.active .vault-eq span:nth-child(2) { animation-delay: 0.12s; }
+    .vault-row:hover .vault-eq span:nth-child(3),
+    .vault-row.active .vault-eq span:nth-child(3) { animation-delay: 0.24s; }
+    .vault-row:hover .vault-eq span:nth-child(4),
+    .vault-row.active .vault-eq span:nth-child(4) { animation-delay: 0.36s; }
+
+    @keyframes rowEq {
+      from { height: 4px; }
+      to { height: 18px; }
+    }
+
+    .vault-launch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.03);
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--white);
+      white-space: nowrap;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .vault-row:hover .vault-launch,
+    .vault-row.active .vault-launch {
+      background: var(--white);
+      color: #040409;
+      border-color: var(--white);
+    }
+
+    /* Matrix Grid Mode (5-Column Cover Showcase) */
+    .sonic-vault.matrix-mode .vault-list {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .sonic-vault.matrix-mode .vault-row {
+      grid-template-columns: 1fr;
+      padding: 16px;
+      gap: 14px;
+    }
+
+    .sonic-vault.matrix-mode .vault-row:hover {
+      transform: translateY(-7px);
+    }
+
+    .sonic-vault.matrix-mode .vault-thumb {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+    }
+
+    .sonic-vault.matrix-mode .vault-cat {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      z-index: 3;
+      padding: 4px 8px;
+      background: rgba(4, 4, 9, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--white);
+    }
+
+    .sonic-vault.matrix-mode .vault-eq {
+      display: none;
+    }
+
+    .sonic-vault.matrix-mode .vault-launch {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .text-link {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: #dcdce6;
+      text-transform: uppercase;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.32);
+      transition: color 0.25s, border-color 0.25s;
+    }
+
+    .text-link:hover {
+      color: var(--red);
+      border-color: var(--red);
+    }
+
+    /* DISCOGRAPHY ARCHIVE CARDS */
+    .track-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .track-card {
+      background: linear-gradient(155deg, rgba(16, 16, 28, 0.9), rgba(8, 8, 15, 0.96));
+      border: 1px solid var(--line);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .track-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.78);
+    }
+
+    .track-art {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .track-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .track-card:hover .track-art img {
+      transform: scale(1.06);
+    }
+
+    .track-hover {
+      position: absolute;
+      inset: 0;
+      background: rgba(4, 4, 9, 0.56);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .track-card:hover .track-hover {
+      opacity: 1;
+    }
+
+    .track-hover span {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--spotify);
+      color: #040409;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      padding-left: 2px;
+      box-shadow: 0 0 26px rgba(30, 215, 96, 0.65);
+      transform: scale(0.85);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .track-card:hover .track-hover span {
+      transform: scale(1);
+    }
+
+    .track-index,
+    .track-corner {
+      position: absolute;
+      z-index: 3;
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      padding: 4px 7px;
+      background: rgba(5, 5, 9, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .track-index {
+      top: 10px;
+      left: 10px;
+      color: var(--white);
+    }
+
+    .track-corner {
+      bottom: 10px;
+      right: 10px;
+      color: var(--orange);
+    }
+
+    .track-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .track-meta h4 {
+      font-family: var(--display);
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      margin: 0 0 3px;
+      line-height: 1;
+    }
+
+    .track-meta p {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .track-open {
+      font-size: 16px;
+      color: var(--muted);
+      transition: color 0.25s, transform 0.25s;
+    }
+
+    .track-card:hover .track-open {
+      color: var(--red);
+      transform: translate(2px, -2px);
+    }
+
+    .music-footer {
+      margin-top: 60px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 2.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       10. ARTIST BIOGRAPHY & EXECUTIVE EPK DOSSIER SECTION
+       ========================================================================== */
+    .bio-section {
+      border-top: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .bio-background-word {
+      position: absolute;
+      right: -3%;
+      top: 10%;
+      font-family: var(--display);
+      font-size: clamp(190px, 29vw, 440px);
+      font-weight: 900;
+      line-height: 0.8;
+      color: rgba(255, 255, 255, 0.025);
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+
+    .bio-symbol {
+      font-size: 40px;
+      color: var(--orange);
+      line-height: 1;
+    }
+
+    .bio-layout {
+      display: grid;
+      grid-template-columns: minmax(270px, 0.85fr) 1.15fr;
+      gap: 76px;
+      align-items: start;
+      position: relative;
+      z-index: 2;
+    }
+
+    .bio-left-col {
+      position: sticky;
+      top: 108px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .bio-quote {
+      padding: 38px;
+      background: linear-gradient(155deg, rgba(16, 16, 28, 0.9), rgba(8, 8, 14, 0.95));
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      position: relative;
+    }
+
+    .bio-quote::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--red), var(--orange), var(--blue));
+    }
+
+    .quote-mark {
+      display: block;
+      font-family: var(--display);
+      font-size: 68px;
+      line-height: 0.6;
+      color: var(--red);
+      margin-bottom: 18px;
+    }
+
+    .bio-quote p {
+      font-family: var(--display);
+      font-size: clamp(50px, 6vw, 84px);
+      font-weight: 900;
+      line-height: 0.88;
+      letter-spacing: -1.5px;
+      margin: 0 0 24px;
+      text-transform: uppercase;
+    }
+
+    .bio-quote p span {
+      color: var(--blue);
+    }
+
+    .quote-caption {
+      display: block;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 3px;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .quote-line {
+      width: 58px;
+      height: 2px;
+      margin-top: 22px;
+      background: linear-gradient(90deg, var(--red), var(--orange), var(--blue));
+    }
+
+    /* Artist EPK Dossier Spec Box */
+    .epk-card {
+      padding: 26px 28px;
+      background: rgba(11, 11, 19, 0.9);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .epk-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 2.2px;
+      color: var(--orange);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 10px;
+    }
+
+    .epk-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 1.5px;
+    }
+
+    .epk-row span {
+      color: var(--muted);
+    }
+
+    .epk-row strong {
+      color: var(--white);
+      text-align: right;
+    }
+
+    .epk-copy-btn {
+      margin-top: 6px;
+      width: 100%;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: var(--white);
+      text-align: center;
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
+    }
+
+    .epk-copy-btn:hover {
+      background: var(--white);
+      color: #040409;
+      border-color: var(--white);
+    }
+
+    .bio-content {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .bio-lead {
+      font-family: var(--display);
+      font-size: clamp(30px, 3.6vw, 46px);
+      line-height: 1.06;
+      font-weight: 800;
+      color: var(--white);
+      margin: 0;
+    }
+
+    .bio-content p:not(.bio-lead) {
+      margin: 0;
+      color: #b8b8c4;
+      font-size: 16px;
+      line-height: 1.88;
+    }
+
+    .bio-signature {
+      margin-top: 18px;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      text-transform: uppercase;
+    }
+
+    .bio-signature span:first-child {
+      font-family: var(--display);
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: var(--white);
+    }
+
+    .bio-signature span:last-child {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 2.5px;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       11. CONTACT SECTION & CLIPBOARD TOAST
+       ========================================================================== */
     .contact-section {
-      padding: 80px 15px;
+      border-top: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 82% 24%, rgba(65, 109, 255, 0.1), transparent 46%),
+        radial-gradient(circle at 14% 82%, rgba(255, 48, 76, 0.09), transparent 46%);
+    }
+
+    .contact-glow {
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      right: 8%;
+      bottom: 10%;
+      background: var(--red);
+      filter: blur(185px);
+      opacity: 0.09;
+      pointer-events: none;
+    }
+
+    .contact-main {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .contact-main p {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .contact-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 28px;
+      width: 100%;
+      justify-content: space-between;
     }
 
     .contact-email {
-      gap: 12px;
-      padding: 15px;
+      font-family: var(--display);
+      font-size: clamp(54px, 9.8vw, 140px);
+      font-weight: 900;
+      line-height: 0.88;
+      letter-spacing: -2px;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 20px;
+      color: var(--white);
+      transition: color 0.3s, transform 0.3s;
     }
-  }
-</style>
+
+    .contact-email:hover {
+      color: var(--red);
+      transform: translateX(8px);
+    }
+
+    .contact-email span {
+      font-size: 0.45em;
+      color: var(--orange);
+    }
+
+    .copy-email-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 18px;
+      background: rgba(14, 14, 24, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 2px;
+      color: #d6d6e0;
+      text-transform: uppercase;
+      transition: all 0.25s ease;
+    }
+
+    .copy-email-btn:hover {
+      background: var(--white);
+      color: #040409;
+      border-color: var(--white);
+    }
+
+    .contact-links {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 46px;
+    }
+
+    .contact-links a {
+      padding: 30px;
+      background: rgba(12, 12, 20, 0.86);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      transition: border-color 0.3s, transform 0.3s, background 0.3s;
+    }
+
+    .contact-links a:hover {
+      border-color: rgba(255, 255, 255, 0.38);
+      background: rgba(18, 18, 30, 0.96);
+      transform: translateY(-6px);
+    }
+
+    .contact-links a span:first-child {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 2.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .contact-links a strong {
+      font-family: var(--display);
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      line-height: 1;
+    }
+
+    .contact-arrow {
+      margin-top: auto;
+      font-size: 18px;
+      color: var(--red);
+      align-self: flex-end;
+      transition: transform 0.25s ease;
+    }
+
+    .contact-links a:hover .contact-arrow {
+      transform: translate(3px, -3px);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 150;
+      padding: 14px 20px;
+      background: rgba(10, 10, 18, 0.95);
+      border: 1px solid var(--spotify);
+      color: var(--white);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 2px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       12. FOOTER
+       ========================================================================== */
+    .footer {
+      padding: 42px 6%;
+      border-top: 1px solid var(--line);
+      background: #030306;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+      position: relative;
+      z-index: 3;
+    }
+
+    .footer-brand {
+      font-family: var(--display);
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: var(--white);
+    }
+
+    .footer-brand span {
+      color: var(--red);
+    }
+
+    .footer p {
+      margin: 0;
+      color: #b8b8c4;
+    }
+
+    .back-top {
+      color: var(--white);
+      font-weight: 700;
+      padding: 11px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
+    }
+
+    .back-top:hover {
+      background: var(--white);
+      color: #040409;
+      border-color: var(--white);
+    }
+
+    /* ==========================================================================
+       13. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1200px) {
+      .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .sonic-vault {
+        grid-template-columns: minmax(270px, 350px) 1fr;
+        gap: 24px;
+      }
+
+      .sonic-vault.matrix-mode .vault-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .featured-release {
+        gap: 44px;
+        padding: 34px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .hero {
+        padding-top: 132px;
+        padding-bottom: 84px;
+      }
+
+      .hero-topline {
+        top: 90px;
+        font-size: 8px;
+        letter-spacing: 1.5px;
+      }
+
+      .blackhole-stage {
+        height: 310px;
+        margin-bottom: -14px;
+      }
+
+      .hero h1.galaxy-wordmark {
+        font-size: clamp(78px, 20vw, 148px);
+        letter-spacing: -4px;
+      }
+
+      .hero-side-text,
+      .hero-index {
+        display: none;
+      }
+
+      .section-pad {
+        padding: 104px 6%;
+      }
+
+      .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        margin-bottom: 48px;
+      }
+
+      .section-side-note {
+        text-align: left;
+      }
+
+      .featured-release {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .discography-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-top: 78px;
+      }
+
+      .sonic-vault {
+        grid-template-columns: 1fr;
+      }
+
+      .vault-monitor {
+        position: static;
+      }
+
+      .sonic-vault.matrix-mode .vault-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .bio-layout {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+
+      .bio-left-col {
+        position: static;
+      }
+
+      .contact-links {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .desktop-nav,
+      .header-spotify {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: grid;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero-topline {
+        flex-wrap: wrap;
+        gap: 6px 14px;
+      }
+
+      .topline-center {
+        order: 3;
+        width: 100%;
+      }
+
+      .blackhole-stage {
+        height: 270px;
+      }
+
+      .metrics-grid,
+      .sonic-vault.matrix-mode .vault-list {
+        grid-template-columns: 1fr;
+      }
+
+      .vault-row {
+        grid-template-columns: 60px 1fr;
+        gap: 12px 14px;
+        padding: 14px;
+      }
+
+      .vault-cat,
+      .vault-eq {
+        display: none;
+      }
+
+      .vault-thumb {
+        width: 60px;
+        height: 60px;
+      }
+
+      .vault-launch {
+        grid-column: 1 / -1;
+        justify-content: center;
+      }
+
+      .featured-release {
+        padding: 22px;
+      }
+
+      .music-footer,
+      .footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- COSMIC FREQUENCY BOOT PRELOADER -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-code">LV — 001 <span>//</span> INITIALIZING GALAXY FREQUENCY</div>
+    <div class="preloader-bar"><div class="preloader-fill"></div></div>
+  </div>
+
+  <!-- MAGNETIC CROSSHAIR CURSOR -->
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- GLOBAL ATMOSPHERE & TELEMETRY -->
+  <div class="noise"></div>
+  <div class="scroll-progress"></div>
+  <div class="ambient ambient-red"></div>
+  <div class="ambient ambient-blue"></div>
+  <div class="grid-rails" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- GLASSMORPHIC TOPBAR -->
+  <header class="topbar" id="topbar">
+    <a href="#home" class="brand" aria-label="L'VOID accueil">
+      <div class="brand-emblem">
+        <img id="brand-logo-img" src="/logo-lvoid.png" alt="STAR B☆Y" />
+      </div>
+      <div class="brand-wordmark">
+        <strong>L'<span>VOID</span></strong>
+        <small>STAR B☆Y // 001</small>
+      </div>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Navigation principale">
+      <a href="#home">ACCUEIL</a>
+      <a href="#impact">CHIFFRES</a>
+      <a href="#music">MUSIQUE</a>
+      <a href="#bio">BIOGRAPHIE</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="false" title="Activer l'ambiance sonore spatiale">
+        <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span id="sound-label">AMBIENT: OFF</span>
+      </button>
+
+      <a class="header-spotify" href="https://open.spotify.com/artist/3sOsC8MaqroXiAPWRFste" target="_blank" rel="noopener noreferrer">
+        <span class="spotify-dot"></span>
+        SPOTIFY <span class="arrow">↗</span>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        <div class="menu-toggle-bars">
+          <span></span>
+          <span></span>
+        </div>
+      </button>
+    </div>
+  </header>
+
+  <!-- FULLSCREEN EDITORIAL MOBILE DRAWER -->
+  <div class="mobile-overlay" id="mobile-overlay" aria-hidden="true">
+    <nav class="mobile-overlay-links" aria-label="Navigation mobile">
+      <a href="#home"><span>00</span> ACCUEIL</a>
+      <a href="#impact"><span>01</span> CHIFFRES</a>
+      <a href="#music"><span>02</span> MUSIQUE</a>
+      <a href="#bio"><span>03</span> BIOGRAPHIE</a>
+      <a href="#contact"><span>04</span> CONTACT</a>
+    </nav>
+    <div class="mobile-overlay-footer">
+      <div class="mobile-overlay-socials">
+        <a href="https://open.spotify.com/artist/3sOsC8MaqroXiAPWRFste" target="_blank" rel="noopener noreferrer">SPOTIFY ↗</a>
+        <a href="https://www.instagram.com/lvoid_off7/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a>
+        <a href="mailto:aagdim2@gmail.com">EMAIL ↗</a>
+      </div>
+      <div class="mobile-overlay-coords">33°58' N / 6°50' W — RABAT, MOROCCO</div>
+    </div>
+  </div>
+
+  <main>
+    <!-- HERO: FOREGROUND BLACK HOLE ON TOP + GALAXY L'VOID UNDERNEATH -->
+    <section class="hero" id="home">
+      <canvas id="galaxy-bg" aria-hidden="true"></canvas>
+      <div class="hero-grid"></div>
+
+      <div class="hero-topline">
+        <span>33°58' N / 6°50' W</span>
+        <span class="topline-center">INDEPENDENT ARTIST — MOROCCO</span>
+        <span>EST. 001 / 2026</span>
+      </div>
+
+      <!-- 1. FOREGROUND CENTERPIECE: RELATIVISTIC BLACK HOLE WITH ORBITING TRACKS -->
+      <div class="blackhole-stage" id="blackhole-stage">
+        <div class="stage-hud-pill"><i></i> INTERACTIVE SINGULARITY — DRAG & CLICK TRACKS</div>
+        <div class="stage-ring stage-ring-one"></div>
+        <div class="stage-ring stage-ring-two"></div>
+        <canvas id="blackhole" aria-label="Pochettes des morceaux de L'VOID en orbite. Cliquez sur une pochette pour l'écouter."></canvas>
+        <div class="orbit-tooltip" id="orbit-tooltip" aria-hidden="true">
+          <span class="orbit-tooltip-num" id="tooltip-num">01 / SINGLE</span>
+          <strong class="orbit-tooltip-title" id="tooltip-title">ROME</strong>
+          <span class="orbit-tooltip-cta">LISTEN ON SPOTIFY ↗</span>
+        </div>
+        <div class="orbit-label orbit-label-one">GRAVITY / 001</div>
+        <div class="orbit-label orbit-label-two">NO LIMITS — NO RULES</div>
+        <div class="center-mark">✳</div>
+      </div>
+
+      <!-- 2. DIRECTLY UNDERNEATH: MONUMENTAL COSMIC GALAXY "L'VOID" -->
+      <div class="hero-galaxy-stack">
+        <p class="eyebrow"><span class="live-dot"></span> WELCOME TO THE VOID</p>
+
+        <div class="galaxy-title-stage">
+          <div class="galaxy-aura" aria-hidden="true"></div>
+          <div class="galaxy-title-ring" aria-hidden="true"></div>
+          <h1 class="galaxy-wordmark">L'VOID</h1>
+        </div>
+
+        <div class="hero-subtitle">
+          <span>RAP / HIP-HOP</span>
+          <i>✳</i>
+          <span>AFROBEATS</span>
+          <i>✳</i>
+          <span>NEW ENERGY</span>
+        </div>
+
+        <p class="hero-description">
+          NOT JUST MUSIC. IT'S A DIFFERENT DIMENSION.
+        </p>
+
+        <div class="hero-actions">
+          <a class="hero-cta" href="#music">
+            EXPLORE THE MUSIC <span>↘</span>
+          </a>
+          <a class="hero-secondary" href="https://open.spotify.com/artist/3sOsC8MaqroXiAPWRFste" target="_blank" rel="noopener noreferrer">
+            <span class="play-circle">▶</span> LISTEN ON SPOTIFY
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-side-text">THE VOID IS CALLING — THE VOID IS CALLING —</div>
+      <div class="hero-index">LV — 001</div>
+
+      <div class="hero-bottom">
+        <span>SCROLL TO DISCOVER</span>
+        <div class="scroll-line"><span></span></div>
+        <span class="hero-coordinate">RABAT, MOROCCO</span>
+      </div>
+    </section>
+
+    <!-- DUAL-BAND ANGLED TICKER -->
+    <div class="ticker-stack" aria-label="Bande défilante L'VOID">
+      <section class="ticker">
+        <div class="ticker-track">
+          <span>L'VOID</span><i>✳</i><span>NO LIMITS</span><i>✳</i>
+          <span>NEW GENERATION</span><i>✳</i><span>RABAT</span><i>✳</i>
+          <span>L'VOID</span><i>✳</i><span>NO LIMITS</span><i>✳</i>
+          <span>NEW GENERATION</span><i>✳</i><span>RABAT</span><i>✳</i>
+        </div>
+      </section>
+      <section class="ticker ticker-secondary">
+        <div class="ticker-track">
+          <span>33°58' N / 6°50' W</span><i>✳</i><span>INDEPENDENT ARTIST — MOROCCO</span><i>✳</i>
+          <span>ROME — EMPIRE — CHROME — BELIEVE — CONTROL</span><i>✳</i>
+          <span>33°58' N / 6°50' W</span><i>✳</i><span>INDEPENDENT ARTIST — MOROCCO</span><i>✳</i>
+          <span>ROME — EMPIRE — CHROME — BELIEVE — CONTROL</span><i>✳</i>
+        </div>
+      </section>
+    </div>
+
+    <!-- 01 / EXECUTIVE TELEMETRY & IMPACT (50K+ STREAMS) -->
+    <section class="metrics-section section-pad" id="impact">
+      <div class="section-heading reveal">
+        <div>
+          <p class="section-kicker"><span>01</span> / THE IMPACT</p>
+          <h2>NUMBERS<br /><span>DON'T LIE.</span></h2>
+        </div>
+        <p class="section-side-note">
+          VERIFIED STREAMING TELEMETRY.<br />
+          100% INDEPENDENT MOVEMENT.<br />
+          GROWING BEYOND BORDERS.
+        </p>
+      </div>
+
+      <div class="metrics-grid reveal">
+        <article class="metric-card metric-card-hero">
+          <div class="metric-top">
+            <span>SPOTIFY & STREAMING</span>
+            <span class="metric-badge">+340% GROWTH</span>
+          </div>
+          <div>
+            <div class="metric-value" data-target="50" data-suffix="K+">50K+</div>
+            <p class="metric-label">STREAMS CUMULÉS</p>
+            <p class="metric-sub">Écoutes organiques portées par ROME, EMPIRE, CHROME, BELIEVE & CONTROL.</p>
+          </div>
+          <svg class="metric-sparkline" viewBox="0 0 240 36" fill="none" aria-hidden="true">
+            <path d="M2 32 C42 29, 64 26, 98 20 C130 14, 158 17, 192 8 C212 3, 226 4, 238 2" stroke="url(#sparkGrad)" stroke-width="2.2" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="sparkGrad" x1="0" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ff304c"/>
+                <stop offset="55%" stop-color="#ff8a36"/>
+                <stop offset="100%" stop-color="#1ed760"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-top">
+            <span>CATALOGUE</span>
+            <span>DISCOGRAPHY</span>
+          </div>
+          <div>
+            <div class="metric-value" data-target="5" data-pad="2">05</div>
+            <p class="metric-label">SINGLES OFFICIELS</p>
+            <p class="metric-sub">Une identité sonore sombre, frontale et cinématographique.</p>
+          </div>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-top">
+            <span>STRUCTURE</span>
+            <span>VISION</span>
+          </div>
+          <div>
+            <div class="metric-value" data-target="100" data-suffix="%">100%</div>
+            <p class="metric-label">INDÉPENDANT</p>
+            <p class="metric-sub">Direction artistique, écriture et stratégie sans compromis.</p>
+          </div>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-top">
+            <span>AUDIENCE</span>
+            <span>WORLDWIDE</span>
+          </div>
+          <div>
+            <div class="metric-value" data-target="24" data-suffix="+">24+</div>
+            <p class="metric-label">PAYS TOUCHÉS</p>
+            <p class="metric-sub">De Rabat vers l'Europe, l'Amérique du Nord et le monde entier.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="telemetry-strip reveal">
+        <span>STATUS: <strong>ACTIVE TRANSMISSION // RABAT, MA</strong></span>
+        <span>PRIMARY HUB: <strong>SPOTIFY / ALL PLATFORMS</strong></span>
+        <span>NEXT RELEASE: <strong>IN ORBIT — STAY TUNED</strong></span>
+      </div>
+    </section>
+
+    <!-- 02 / MUSIC -->
+    <section class="music-section section-pad" id="music">
+      <div class="section-heading reveal">
+        <div>
+          <p class="section-kicker"><span>02</span> / THE SOUND</p>
+          <h2>SELECTED<br /><span>FREQUENCIES.</span></h2>
+        </div>
+        <p class="section-side-note">
+          FIVE RELEASES.<br />
+          ONE UNIVERSE.<br />
+          INFINITE POSSIBILITIES.
+        </p>
+      </div>
+
+      <a class="featured-release reveal" id="featured-release" href="https://open.spotify.com/album/7lu5nSN9NszvRZqjhoxPcc" target="_blank" rel="noopener noreferrer">
+        <div class="featured-cover-stage">
+          <div class="featured-cover-wrap" id="featured-cover-wrap">
+            <div class="featured-glow"></div>
+            <div class="featured-frame"></div>
+            <img id="featured-rome-img" src="/01-rome.png" alt="Pochette ROME de L'VOID" class="featured-cover" />
+            <span class="cover-stamp">L'VOID<br />RELEASE 001</span>
+            <span class="cover-corner">01 / 05</span>
+          </div>
+        </div>
+
+        <div class="featured-info">
+          <p class="featured-label"><span></span> FEATURED RELEASE</p>
+          <p class="featured-number">01 — THE FIRST CHAPTER</p>
+          <h3>ROME<span>.</span></h3>
+          <p class="featured-description">
+            Enter the world of L'VOID. A first statement, a new chapter,
+            an unmistakable energy.
+          </p>
+          <span class="listen-button">
+            <span class="play-symbol">▶</span>
+            LISTEN ON SPOTIFY
+            <span class="button-arrow">↗</span>
+          </span>
+          <div class="featured-meta">
+            <span>AVAILABLE NOW</span>
+            <span>SPOTIFY / STREAMING</span>
+          </div>
+        </div>
+      </a>
+
+      <div class="discography-heading reveal">
+        <div>
+          <p class="section-kicker"><span>02.B</span> / DISCOGRAPHY</p>
+          <h3>THE ARCHIVE<span>.</span></h3>
+        </div>
+        <div class="archive-controls">
+          <div class="view-switcher" role="group" aria-label="Mode d'affichage de la discographie">
+            <button type="button" class="view-btn active" data-view="vault" aria-pressed="true">SONIC VAULT</button>
+            <button type="button" class="view-btn" data-view="matrix" aria-pressed="false">COVER MATRIX</button>
+          </div>
+          <a href="https://open.spotify.com/artist/3sOsC8MaqroXiAPWRFste" target="_blank" rel="noopener noreferrer" class="text-link">
+            ALL RELEASES ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="sonic-vault reveal" id="sonic-vault">
+        <!-- STICKY LIVE TRACK TELEMETRY & VISUALIZER MONITOR -->
+        <aside class="vault-monitor" id="vault-monitor" aria-live="polite">
+          <div class="monitor-topbar">
+            <span class="monitor-status"><i></i> FREQUENCY LOCKED</span>
+            <span id="monitor-catalog">CATALOG // LV-001</span>
+          </div>
+
+          <div class="monitor-art-frame">
+            <img id="monitor-cover" src="/01-rome.png" alt="Pochette ROME" />
+            <span class="monitor-art-badge" id="monitor-badge">01 / SINGLE</span>
+            <span class="monitor-art-vibe" id="monitor-vibe">DARK TRAP / CINEMATIC</span>
+          </div>
+
+          <div class="monitor-title-block">
+            <h4 id="monitor-title">ROME</h4>
+            <span id="monitor-duration">02:54 // MASTER</span>
+          </div>
+
+          <div class="monitor-waveform" id="monitor-waveform" aria-hidden="true"></div>
+
+          <div class="monitor-specs">
+            <div class="monitor-spec-box">
+              <small>TEMPO</small>
+              <strong id="monitor-bpm">138 BPM</strong>
+            </div>
+            <div class="monitor-spec-box">
+              <small>SCALE</small>
+              <strong id="monitor-key">F MIN</strong>
+            </div>
+            <div class="monitor-spec-box">
+              <small>RELEASE</small>
+              <strong id="monitor-year">2026 // 001</strong>
+            </div>
+          </div>
+
+          <p class="monitor-desc" id="monitor-desc">
+            Premier chapitre fondateur de l'univers L'VOID — basses abyssales, tension cinématographique et écriture frontale.
+          </p>
+
+          <a class="monitor-cta" id="monitor-cta" href="https://open.spotify.com/album/7lu5nSN9NszvRZqjhoxPcc" target="_blank" rel="noopener noreferrer">
+            <span>▶</span> STREAM ON SPOTIFY <span>↗</span>
+          </a>
+        </aside>
+
+        <!-- INTERACTIVE RELEASE VAULT LIST -->
+        <div class="vault-list" id="track-grid"></div>
+      </div>
+
+      <div class="music-footer">
+        <span>MORE MUSIC. MORE TO COME.</span>
+        <span>THE ARCHIVE IS NEVER COMPLETE.</span>
+      </div>
+    </section>
+
+    <!-- 03 / ARTIST BIOGRAPHY & EPK DOSSIER -->
+    <section class="bio-section section-pad" id="bio">
+      <div class="bio-background-word">VOID</div>
+
+      <div class="section-heading bio-heading reveal">
+        <div>
+          <p class="section-kicker"><span>03</span> / THE ARTIST</p>
+          <h2>BEHIND<br /><span>THE SOUND.</span></h2>
+        </div>
+        <div class="bio-symbol">✳</div>
+      </div>
+
+      <div class="bio-layout reveal">
+        <div class="bio-left-col">
+          <div class="bio-quote">
+            <span class="quote-mark">“</span>
+            <p>3kel 3la<br />had smiya<span>.</span></p>
+            <span class="quote-caption">REMEMBER THE NAME.</span>
+            <div class="quote-line"></div>
+          </div>
+
+          <div class="epk-card">
+            <div class="epk-header">
+              <span>ARTIST DOSSIER // EPK</span>
+              <span>LV-001</span>
+            </div>
+            <div class="epk-row"><span>ORIGIN</span><strong>RABAT, MOROCCO</strong></div>
+            <div class="epk-row"><span>GENRES</span><strong>RAP / HIP-HOP / AFROBEATS</strong></div>
+            <div class="epk-row"><span>STREAMS</span><strong>50K+ VERIFIED</strong></div>
+            <div class="epk-row"><span>BOOKING</span><strong>AAGDIM2@GMAIL.COM</strong></div>
+            <button type="button" class="epk-copy-btn" id="copy-bio-btn">
+              COPY OFFICIAL PRESS BIO
+            </button>
+          </div>
+        </div>
+
+        <div class="bio-content" id="bio-text-source">
+          <p class="bio-lead">
+            L'VOID n'est pas simplement un nom. C'est une identité,
+            une vision et un univers sonore.
+          </p>
+
+          <p>
+            Originaire de Rabat, L’Void s’impose comme l’une des voix
+            singulières de la nouvelle scène rap marocaine. Entre Rap /
+            Hip-Hop tranchant, rythmiques Afrobeats et productions sombres,
+            il façonne une esthétique frontale, cinématographique et
+            résolument moderne.
+          </p>
+
+          <p>
+            À travers des sorties marquantes telles que « ROME »,
+            « EMPIRE », « BELIEVE », « CHROME » et « CONTROL »,
+            L’Void impose une signature brute et une identité sonore
+            immédiatement reconnaissable.
+          </p>
+
+          <p>
+            Porté par une écriture affûtée et une vision sans compromis,
+            chaque morceau agit comme une déclaration d’intention.
+            Retenez bien ce nom.
+          </p>
+
+          <div class="bio-signature">
+            <span>L'VOID</span>
+            <span>RABAT, MOROCCO — EST. 001</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / CONTACT -->
+    <section class="contact-section section-pad" id="contact">
+      <div class="contact-glow"></div>
+
+      <div class="section-heading reveal">
+        <div>
+          <p class="section-kicker"><span>04</span> / GET CONNECTED</p>
+          <h2>STAY IN<br /><span>THE LOOP.</span></h2>
+        </div>
+        <p class="section-side-note">
+          FOLLOW THE JOURNEY.<br />
+          BE PART OF THE UNIVERSE.
+        </p>
+      </div>
+
+      <div class="contact-main reveal">
+        <p>THE NEXT CHAPTER STARTS HERE.</p>
+        <div class="contact-cta-row">
+          <a href="mailto:aagdim2@gmail.com" class="contact-email">
+            LET'S CONNECT <span>↗</span>
+          </a>
+          <button type="button" class="copy-email-btn" id="copy-email-btn">
+            COPY EMAIL — AAGDIM2@GMAIL.COM
+          </button>
+        </div>
+      </div>
+
+      <div class="contact-links reveal">
+        <a href="https://www.instagram.com/lvoid_off7/" target="_blank" rel="noopener noreferrer">
+          <span>01 / INSTAGRAM</span>
+          <strong>FOLLOW THE VISION</strong>
+          <span class="contact-arrow">↗</span>
+        </a>
+        <a href="https://open.spotify.com/artist/3sOsC8MaqroXiAPWRFste" target="_blank" rel="noopener noreferrer">
+          <span>02 / SPOTIFY</span>
+          <strong>LISTEN TO THE SOUND</strong>
+          <span class="contact-arrow">↗</span>
+        </a>
+        <a href="mailto:aagdim2@gmail.com">
+          <span>03 / EMAIL</span>
+          <strong>GET IN TOUCH</strong>
+          <span class="contact-arrow">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a href="#home" class="footer-brand">L'<span>VOID</span></a>
+    <p>AN UNIVERSE WITHOUT LIMITS.</p>
+    <span>© 2026 L'VOID — ALL RIGHTS RESERVED</span>
+    <a href="#home" class="back-top">BACK TO TOP ↑</a>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    COPIED TO CLIPBOARD
+  </div>
+
+  <script>
+    const spotifyArtist = "https://open.spotify.com/artist/3sOsC8MaqroXiAPWRFste";
+    const tracks = [
+      {
+        title: "ROME",
+        cover: "/01-rome.png",
+        url: "https://open.spotify.com/album/7lu5nSN9NszvRZqjhoxPcc",
+        number: "01",
+        catalog: "LV-001",
+        type: "SINGLE",
+        bpm: "138 BPM",
+        key: "F MIN",
+        duration: "02:54",
+        vibe: "DARK TRAP / CINEMATIC",
+        desc: "Premier chapitre fondateur de l'univers L'VOID — basses abyssales, tension cinématographique et écriture frontale."
+      },
+      {
+        title: "EMPIRE",
+        cover: "/02-empire.png",
+        url: "https://open.spotify.com/track/02U5JlDA7DzTYnIECZec8O",
+        number: "02",
+        catalog: "LV-002",
+        type: "SINGLE",
+        bpm: "124 BPM",
+        key: "D MIN",
+        duration: "02:41",
+        vibe: "AFRO-DRILL / ANTHEMIC",
+        desc: "Architecture rythmique conquérante mêlant percussions hypnotiques et ambition sans limite depuis Rabat."
+      },
+      {
+        title: "CHROME",
+        cover: "/03-chrome.png",
+        url: "https://open.spotify.com/track/30DjIexuynDR421oi3BgVs",
+        number: "03",
+        catalog: "LV-003",
+        type: "SINGLE",
+        bpm: "142 BPM",
+        key: "G# MIN",
+        duration: "02:36",
+        vibe: "METALLIC / FUTURISTIC",
+        desc: "Texturas froides, synthés métalliques et précision chirurgicale dans le flow."
+      },
+      {
+        title: "BELIEVE",
+        cover: "/04-believe.png",
+        url: "https://open.spotify.com/track/6IegBHlTzVw3jO0Cs6Ehqn",
+        number: "04",
+        catalog: "LV-004",
+        type: "SINGLE",
+        bpm: "112 BPM",
+        key: "A MIN",
+        duration: "03:08",
+        vibe: "MELODIC AFRO / NOCTURNAL",
+        desc: "Une ascension nocturne introspective portée par des nappes spatiales et une énergie magnétique."
+      },
+      {
+        title: "CONTROL",
+        cover: "/05-control.png",
+        url: "https://open.spotify.com/track/5ZMhTpIGdDHT38XiW4mcOh",
+        number: "05",
+        catalog: "LV-005",
+        type: "SINGLE",
+        bpm: "130 BPM",
+        key: "C MIN",
+        duration: "02:49",
+        vibe: "HEAVY BASS / DOMINANT",
+        desc: "Maîtrise totale de la gravité sonore — une conclusion incisive qui scelle l'identité L'VOID."
+      }
+    ];
+    const instagram = "https://www.instagram.com/lvoid_off7/";
+    const email = "aagdim2@gmail.com";
+
+    /* ==========================================================================
+       1. PRELOADER & MAGNETIC CROSSHAIR CURSOR
+       ========================================================================== */
+    window.addEventListener("load", () => {
+      const preloader = document.querySelector("#preloader");
+      window.setTimeout(() => {
+        preloader?.classList.add("done");
+      }, 650);
+    });
+
+    const cursorRing = document.querySelector("#cursor-ring");
+    if (cursorRing && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      let cx = -100, cy = -100, tx = -100, ty = -100;
+      window.addEventListener("pointermove", (e) => {
+        tx = e.clientX;
+        ty = e.clientY;
+        cursorRing.style.opacity = "1";
+      }, { passive: true });
+
+      const interactiveSelectors = "a, button, canvas";
+      document.addEventListener("pointerover", (e) => {
+        if (e.target && e.target.closest(interactiveSelectors)) {
+          cursorRing.classList.add("active");
+        }
+      });
+      document.addEventListener("pointerout", (e) => {
+        if (e.target && e.target.closest(interactiveSelectors)) {
+          cursorRing.classList.remove("active");
+        }
+      });
+
+      const updateCursor = () => {
+        cx += (tx - cx) * 0.22;
+        cy += (ty - cy) * 0.22;
+        cursorRing.style.left = `${cx}px`;
+        cursorRing.style.top = `${cy}px`;
+        requestAnimationFrame(updateCursor);
+      };
+      requestAnimationFrame(updateCursor);
+    }
+
+    /* ==========================================================================
+       2. WEB AUDIO API DARK-COSMOS AMBIENT SUB-BASS FREQUENCY SYNTH
+       ========================================================================== */
+    const soundToggle = document.querySelector("#sound-toggle");
+    const soundLabel = document.querySelector("#sound-label");
+    let audioCtx = null;
+    let masterGain = null;
+    let isAmbientPlaying = false;
+
+    const toggleAmbientAudio = () => {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        audioCtx = new AudioContextClass();
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.0001;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.value = 175;
+        filter.Q.value = 2.5;
+
+        const osc1 = audioCtx.createOscillator();
+        osc1.type = "sawtooth";
+        osc1.frequency.value = 55; // Deep A1 cosmos sub-drone
+
+        const osc2 = audioCtx.createOscillator();
+        osc2.type = "sine";
+        osc2.frequency.value = 110.4; // Subtle harmonic shimmer
+
+        const lfo = audioCtx.createOscillator();
+        lfo.type = "sine";
+        lfo.frequency.value = 0.18;
+        const lfoGain = audioCtx.createGain();
+        lfoGain.gain.value = 48;
+        lfo.connect(lfoGain);
+        lfoGain.connect(filter.frequency);
+
+        osc1.connect(filter);
+        osc2.connect(filter);
+        filter.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+
+        osc1.start();
+        osc2.start();
+        lfo.start();
+      }
+
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+
+      isAmbientPlaying = !isAmbientPlaying;
+      const now = audioCtx.currentTime;
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setTargetAtTime(isAmbientPlaying ? 0.065 : 0.0001, now, 0.35);
+
+      soundToggle?.classList.toggle("playing", isAmbientPlaying);
+      soundToggle?.setAttribute("aria-pressed", String(isAmbientPlaying));
+      if (soundLabel) {
+        soundLabel.textContent = isAmbientPlaying ? "AMBIENT: ON" : "AMBIENT: OFF";
+      }
+    };
+
+    soundToggle?.addEventListener("click", toggleAmbientAudio);
+
+    /* ==========================================================================
+       3. BESPOKE PROCEDURAL LUXURY-COSMOS ARTWORK & LOGO FALLBACKS
+       ========================================================================== */
+    function createFallbackArtwork(label, accentA, accentB, code, variant) {
+      const c = document.createElement("canvas");
+      c.width = 640;
+      c.height = 640;
+      const g = c.getContext("2d");
+
+      const bg = g.createLinearGradient(0, 0, 640, 640);
+      bg.addColorStop(0, "#05050b");
+      bg.addColorStop(0.5, "#0d0e1d");
+      bg.addColorStop(1, "#030307");
+      g.fillStyle = bg;
+      g.fillRect(0, 0, 640, 640);
+
+      const orb1 = g.createRadialGradient(180, 170, 15, 180, 170, 320);
+      orb1.addColorStop(0, accentA + "95");
+      orb1.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = orb1;
+      g.fillRect(0, 0, 640, 640);
+
+      const orb2 = g.createRadialGradient(470, 460, 10, 470, 460, 310);
+      orb2.addColorStop(0, accentB + "88");
+      orb2.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = orb2;
+      g.fillRect(0, 0, 640, 640);
+
+      g.strokeStyle = "rgba(255,255,255,0.09)";
+      g.lineWidth = 1;
+      for (let i = 64; i < 640; i += 64) {
+        g.beginPath();
+        g.moveTo(i, 0);
+        g.lineTo(i, 640);
+        g.stroke();
+        g.beginPath();
+        g.moveTo(0, i);
+        g.lineTo(640, i);
+        g.stroke();
+      }
+
+      g.save();
+      g.translate(320, 310);
+      g.strokeStyle = "rgba(255,255,255,0.22)";
+      g.lineWidth = 1.5;
+      g.beginPath();
+      g.arc(0, 0, 165, 0, Math.PI * 2);
+      g.stroke();
+
+      g.rotate(-0.26 + variant * 0.14);
+      g.strokeStyle = accentA;
+      g.lineWidth = 2.5;
+      g.beginPath();
+      g.ellipse(0, 0, 230, 74, 0, 0, Math.PI * 2);
+      g.stroke();
+
+      g.strokeStyle = accentB;
+      g.lineWidth = 1.5;
+      g.beginPath();
+      g.ellipse(0, 0, 195, 58, 0.35, 0, Math.PI * 2);
+      g.stroke();
+
+      g.fillStyle = "#040407";
+      g.beginPath();
+      g.arc(0, 0, 72, 0, Math.PI * 2);
+      g.fill();
+      g.strokeStyle = "rgba(255,255,255,0.5)";
+      g.lineWidth = 1.5;
+      g.stroke();
+
+      g.fillStyle = "#ffffff";
+      g.font = "700 22px sans-serif";
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.fillText("✳", 0, 1);
+      g.restore();
+
+      g.fillStyle = "rgba(255,255,255,0.72)";
+      g.font = "700 16px 'JetBrains Mono', monospace";
+      g.fillText("L'VOID // RELEASE " + code, 42, 60);
+
+      g.fillStyle = accentA;
+      g.fillText("33°58' N / 6°50' W", 42, 86);
+
+      g.fillStyle = "#f5f4f4";
+      g.font = "900 104px 'Barlow Condensed', sans-serif";
+      g.fillText(label, 40, 585);
+
+      return c.toDataURL("image/png");
+    }
+
+    const trackPalettes = [
+      ["#ff304c", "#416dff"],
+      ["#ff8a36", "#ff304c"],
+      ["#416dff", "#9cb2ff"],
+      ["#ff304c", "#ff8a36"],
+      ["#416dff", "#ff304c"]
+    ];
+
+    const fallbackCovers = tracks.map((t, idx) =>
+      createFallbackArtwork(t.title, trackPalettes[idx][0], trackPalettes[idx][1], t.number, idx)
+    );
+
+    const brandImg = document.querySelector("#brand-logo-img");
+    if (brandImg) {
+      const svgLogo = `data:image/svg+xml;utf8,${encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="55%" stop-color="#ff304c"/>
+              <stop offset="100%" stop-color="#416dff"/>
+            </linearGradient>
+          </defs>
+          <rect width="100" height="100" fill="#090912"/>
+          <circle cx="50" cy="50" r="34" fill="none" stroke="url(#g)" stroke-width="2"/>
+          <ellipse cx="50" cy="50" rx="44" ry="15" transform="rotate(-22 50 50)" fill="none" stroke="#ff304c" stroke-width="1.6"/>
+          <polygon points="50,24 55,45 76,50 55,55 50,76 45,55 24,50 45,45" fill="#f5f4f4"/>
+          <circle cx="50" cy="50" r="5" fill="#050509"/>
+        </svg>
+      `)}`;
+
+      brandImg.addEventListener("error", () => {
+        brandImg.src = svgLogo;
+      }, { once: true });
+      if (brandImg.complete && brandImg.naturalWidth === 0) {
+        brandImg.src = svgLogo;
+      }
+    }
+
+    const featuredRomeImg = document.querySelector("#featured-rome-img");
+    if (featuredRomeImg) {
+      featuredRomeImg.addEventListener("error", () => {
+        featuredRomeImg.src = fallbackCovers[0];
+      }, { once: true });
+      if (featuredRomeImg.complete && featuredRomeImg.naturalWidth === 0) {
+        featuredRomeImg.src = fallbackCovers[0];
+      }
+    }
+
+    const trackGrid = document.querySelector("#track-grid");
+    const sonicVault = document.querySelector("#sonic-vault");
+    const monitorCover = document.querySelector("#monitor-cover");
+    const monitorCatalog = document.querySelector("#monitor-catalog");
+    const monitorBadge = document.querySelector("#monitor-badge");
+    const monitorVibe = document.querySelector("#monitor-vibe");
+    const monitorTitle = document.querySelector("#monitor-title");
+    const monitorDuration = document.querySelector("#monitor-duration");
+    const monitorBpm = document.querySelector("#monitor-bpm");
+    const monitorKey = document.querySelector("#monitor-key");
+    const monitorYear = document.querySelector("#monitor-year");
+    const monitorDesc = document.querySelector("#monitor-desc");
+    const monitorCta = document.querySelector("#monitor-cta");
+    const monitorWaveform = document.querySelector("#monitor-waveform");
+
+    if (monitorWaveform) {
+      const barHeights = [34, 62, 85, 48, 92, 70, 40, 96, 78, 52, 88, 64, 42, 95, 72, 56, 84, 46, 90, 68, 38, 82, 58, 44];
+      monitorWaveform.innerHTML = barHeights.map((h, i) =>
+        `<span style="--h:${h}%;--d:${0.65 + (i % 5) * 0.14}s;--delay:${(i % 7) * 0.08}s"></span>`
+      ).join("");
+    }
+
+    const selectVaultTrack = (index) => {
+      const t = tracks[index];
+      if (!t) return;
+
+      if (monitorCover) {
+        monitorCover.src = t.cover;
+        monitorCover.alt = `Pochette ${t.title}`;
+        monitorCover.onerror = () => {
+          monitorCover.src = fallbackCovers[index];
+        };
+      }
+      if (monitorCatalog) monitorCatalog.textContent = `CATALOG // ${t.catalog}`;
+      if (monitorBadge) monitorBadge.textContent = `${t.number} / ${t.type}`;
+      if (monitorVibe) monitorVibe.textContent = t.vibe;
+      if (monitorTitle) monitorTitle.textContent = t.title;
+      if (monitorDuration) monitorDuration.textContent = `${t.duration} // MASTER`;
+      if (monitorBpm) monitorBpm.textContent = t.bpm;
+      if (monitorKey) monitorKey.textContent = t.key;
+      if (monitorYear) monitorYear.textContent = `2026 // ${t.number}`;
+      if (monitorDesc) monitorDesc.textContent = t.desc;
+      if (monitorCta) monitorCta.href = t.url;
+
+      trackGrid?.querySelectorAll(".vault-row").forEach((row, idx) => {
+        row.classList.toggle("active", idx === index);
+      });
+    };
+
+    if (trackGrid) {
+      trackGrid.innerHTML = tracks.map((track, idx) => `
+        <a class="vault-row ${idx === 0 ? "active" : ""}" data-index="${idx}" href="${track.url}" target="_blank" rel="noopener noreferrer">
+          <span class="vault-cat">${track.catalog}</span>
+          <div class="vault-thumb">
+            <img src="${track.cover}" alt="Pochette ${track.title}" loading="lazy" />
+            <div class="vault-thumb-play">▶</div>
+          </div>
+          <div class="vault-main">
+            <div class="vault-title-line">
+              <h4>${track.title}</h4>
+              <span class="vault-tag">${track.type}</span>
+            </div>
+            <div class="vault-subline">
+              <span>${track.vibe}</span>
+              <i>✳</i>
+              <span>${track.bpm}</span>
+              <i>✳</i>
+              <span>${track.key}</span>
+              <i>✳</i>
+              <span>${track.duration}</span>
+            </div>
+          </div>
+          <div class="vault-eq" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <span class="vault-launch">SPOTIFY <span>↗</span></span>
+        </a>
+      `).join("");
+
+      trackGrid.querySelectorAll("img").forEach((img, idx) => {
+        img.addEventListener("error", () => {
+          img.src = fallbackCovers[idx];
+        }, { once: true });
+        if (img.complete && img.naturalWidth === 0) {
+          img.src = fallbackCovers[idx];
+        }
+      });
+
+      trackGrid.querySelectorAll(".vault-row").forEach((row) => {
+        const idx = Number(row.dataset.index || 0);
+        row.addEventListener("pointerenter", () => selectVaultTrack(idx));
+        row.addEventListener("focus", () => selectVaultTrack(idx));
+      });
+
+      selectVaultTrack(0);
+    }
+
+    document.querySelectorAll(".view-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.view;
+        document.querySelectorAll(".view-btn").forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+        sonicVault?.classList.toggle("matrix-mode", mode === "matrix");
+      });
+    });
+
+    /* ==========================================================================
+       4. SCROLL TELEMETRY, TOPBAR GLASS & FULLSCREEN MOBILE MENU
+       ========================================================================== */
+    const topbar = document.querySelector("#topbar");
+    const progressBar = document.querySelector(".scroll-progress");
+    const menuToggle = document.querySelector("#menu-toggle");
+    const mobileOverlay = document.querySelector("#mobile-overlay");
+
+    window.addEventListener("scroll", () => {
+      const scrollY = window.scrollY;
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = total > 0 ? Math.min(Math.max(scrollY / total, 0), 1) : 0;
+
+      if (progressBar) progressBar.style.transform = `scaleX(${progress})`;
+      if (topbar) topbar.classList.toggle("scrolled", scrollY > 32);
+    }, { passive: true });
+
+    const toggleMobileMenu = (forceState) => {
+      if (!menuToggle || !mobileOverlay) return;
+      const isOpen = typeof forceState === "boolean"
+        ? forceState
+        : !mobileOverlay.classList.contains("open");
+
+      mobileOverlay.classList.toggle("open", isOpen);
+      menuToggle.classList.toggle("active", isOpen);
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      mobileOverlay.setAttribute("aria-hidden", String(!isOpen));
+      document.body.style.overflow = isOpen ? "hidden" : "";
+    };
+
+    menuToggle?.addEventListener("click", () => toggleMobileMenu());
+    mobileOverlay?.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => toggleMobileMenu(false));
+    });
+
+    /* ==========================================================================
+       5. INTERSECTION OBSERVER REVEALS & ANIMATED METRIC COUNTERS
+       ========================================================================== */
+    const animateMetricCounter = (el) => {
+      const target = Number(el.dataset.target || 0);
+      const suffix = el.dataset.suffix || "";
+      const pad = Number(el.dataset.pad || 0);
+      const duration = 1500;
+      const start = performance.now();
+
+      const tick = (now) => {
+        const elapsed = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - elapsed, 4);
+        const current = Math.round(target * eased);
+        const formatted = pad > 0 ? String(current).padStart(pad, "0") : String(current);
+        el.textContent = formatted + suffix;
+        if (elapsed < 1) {
+          requestAnimationFrame(tick);
+        }
+      };
+      requestAnimationFrame(tick);
+    };
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          entry.target.querySelectorAll(".metric-value[data-target]").forEach((counter) => {
+            if (!counter.dataset.counted) {
+              counter.dataset.counted = "true";
+              animateMetricCounter(counter);
+            }
+          });
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll(".reveal").forEach((element) => {
+      revealObserver.observe(element);
+    });
+
+    /* ==========================================================================
+       6. FEATURED RELEASE 3D TILT MICRO-INTERACTION
+       ========================================================================== */
+    const featuredRelease = document.querySelector("#featured-release");
+    const featuredCoverWrap = document.querySelector("#featured-cover-wrap");
+
+    if (featuredRelease && featuredCoverWrap) {
+      featuredRelease.addEventListener("pointermove", (e) => {
+        if (window.innerWidth < 960) return;
+        const rect = featuredCoverWrap.getBoundingClientRect();
+        const relX = (e.clientX - rect.left) / rect.width - 0.5;
+        const relY = (e.clientY - rect.top) / rect.height - 0.5;
+        const rotY = Math.max(-10, Math.min(10, relX * 16));
+        const rotX = Math.max(-10, Math.min(10, -relY * 16));
+        featuredCoverWrap.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+      });
+
+      featuredRelease.addEventListener("pointerleave", () => {
+        featuredCoverWrap.style.transform = "rotateX(0deg) rotateY(0deg)";
+      });
+    }
+
+    /* ==========================================================================
+       7. CLIPBOARD COPY HELPERS (EMAIL & OFFICIAL PRESS BIO)
+       ========================================================================== */
+    const toast = document.querySelector("#toast");
+    let toastTimer = 0;
+
+    const copyTextWithToast = (textToCopy, toastMessage) => {
+      const tempInput = document.createElement("textarea");
+      tempInput.value = textToCopy;
+      tempInput.setAttribute("readonly", "");
+      tempInput.style.position = "fixed";
+      tempInput.style.opacity = "0";
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+      } catch (err) {
+        // Fallback handled silently
+      }
+      document.body.removeChild(tempInput);
+
+      if (toast) {
+        toast.textContent = toastMessage;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => {
+          toast.classList.remove("show");
+        }, 2800);
+      }
+    };
+
+    document.querySelector("#copy-email-btn")?.addEventListener("click", () => {
+      copyTextWithToast(email, "EMAIL COPIED — AAGDIM2@GMAIL.COM");
+    });
+
+    document.querySelector("#copy-bio-btn")?.addEventListener("click", () => {
+      const bioSource = document.querySelector("#bio-text-source");
+      const paragraphs = bioSource
+        ? Array.from(bioSource.querySelectorAll("p")).map((p) => p.textContent.trim()).join("\n\n")
+        : "";
+      copyTextWithToast(paragraphs, "OFFICIAL PRESS BIO COPIED");
+    });
+
+    /* ==========================================================================
+       8. FULL-HERO DEEP GALAXY BACKDROP CANVAS (STARS, NEBULAE & SHOOTING STARS)
+       ========================================================================== */
+    const galaxyCanvas = document.querySelector("#galaxy-bg");
+    const gCtx = galaxyCanvas?.getContext("2d");
+
+    if (galaxyCanvas && gCtx) {
+      let gw = 0;
+      let gh = 0;
+      let gdpr = 1;
+      let deepStars = [];
+      let spiralArmDust = [];
+      let shootingStars = [];
+      let gFrame = 0;
+
+      const resizeGalaxy = () => {
+        const rect = galaxyCanvas.getBoundingClientRect();
+        gw = Math.max(rect.width, 1);
+        gh = Math.max(rect.height, 1);
+        gdpr = Math.min(window.devicePixelRatio || 1, 2);
+        galaxyCanvas.width = Math.round(gw * gdpr);
+        galaxyCanvas.height = Math.round(gh * gdpr);
+        gCtx.setTransform(gdpr, 0, 0, gdpr, 0, 0);
+
+        const starCount = Math.min(340, Math.floor((gw * gh) / 2800));
+        deepStars = Array.from({ length: starCount }, () => {
+          const tintRoll = Math.random();
+          const color = tintRoll > 0.78
+            ? "165, 195, 255"
+            : tintRoll > 0.62
+              ? "255, 185, 200"
+              : "245, 245, 255";
+          return {
+            x: Math.random() * gw,
+            y: Math.random() * gh,
+            size: Math.random() * 1.9 + 0.35,
+            alpha: Math.random() * 0.85 + 0.15,
+            twinkleSpeed: Math.random() * 0.004 + 0.001,
+            phase: Math.random() * Math.PI * 2,
+            flare: Math.random() > 0.89,
+            color
+          };
+        });
+
+        // Spiral galactic dust clustered around the lower-center L'VOID galaxy zone
+        spiralArmDust = Array.from({ length: 160 }, (_, i) => {
+          const arm = i % 2;
+          const t = Math.random() * 3.6;
+          return {
+            arm,
+            t,
+            spreadX: (Math.random() - 0.5) * 90,
+            spreadY: (Math.random() - 0.5) * 44,
+            size: Math.random() * 2.2 + 0.6,
+            hue: arm === 0 ? "135, 110, 255" : "255, 72, 115",
+            alpha: Math.random() * 0.48 + 0.12
+          };
+        });
+      };
+
+      const spawnShootingStar = () => {
+        if (shootingStars.length < 2 && Math.random() < 0.015) {
+          shootingStars.push({
+            x: Math.random() * gw * 0.85 + gw * 0.05,
+            y: Math.random() * gh * 0.45,
+            vx: (Math.random() * 7 + 8) * (Math.random() > 0.35 ? 1 : -1),
+            vy: Math.random() * 3.5 + 2.5,
+            life: 0,
+            maxLife: Math.random() * 34 + 28
+          });
+        }
+      };
+
+      const drawGalaxy = (time) => {
+        gCtx.clearRect(0, 0, gw, gh);
+
+        // Milky Way / Galaxy diagonal nebula band behind L'VOID
+        const bandX = gw * 0.5;
+        const bandY = gh * 0.72;
+        const nebulaGrad = gCtx.createRadialGradient(bandX, bandY, 20, bandX, bandY, Math.max(gw * 0.58, 360));
+        nebulaGrad.addColorStop(0, "rgba(128, 86, 255, 0.22)");
+        nebulaGrad.addColorStop(0.35, "rgba(65, 109, 255, 0.14)");
+        nebulaGrad.addColorStop(0.68, "rgba(255, 48, 76, 0.08)");
+        nebulaGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+        gCtx.fillStyle = nebulaGrad;
+        gCtx.fillRect(0, 0, gw, gh);
+
+        // Spiral galactic arm stardust particles framing L'VOID
+        spiralArmDust.forEach((p) => {
+          const angle = p.t + p.arm * Math.PI + time * 0.00008;
+          const radiusX = 55 + p.t * Math.min(gw * 0.12, 130);
+          const radiusY = 18 + p.t * 32;
+          const px = bandX + Math.cos(angle) * radiusX + p.spreadX;
+          const py = bandY + Math.sin(angle) * radiusY + p.spreadY;
+          gCtx.fillStyle = `rgba(${p.hue}, ${p.alpha})`;
+          gCtx.beginPath();
+          gCtx.arc(px, py, p.size, 0, Math.PI * 2);
+          gCtx.fill();
+        });
+
+        // Multi-layered twinkling stars + 4-point diamond flares
+        deepStars.forEach((s) => {
+          const twinkle = 0.4 + Math.sin(time * s.twinkleSpeed + s.phase) * 0.6;
+          const alpha = Math.max(0.08, s.alpha * twinkle);
+          gCtx.fillStyle = `rgba(${s.color}, ${alpha})`;
+          gCtx.beginPath();
+          gCtx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+          gCtx.fill();
+
+          if (s.flare && twinkle > 0.78) {
+            const len = s.size * 5.2;
+            gCtx.strokeStyle = `rgba(${s.color}, ${alpha * 0.65})`;
+            gCtx.lineWidth = 0.8;
+            gCtx.beginPath();
+            gCtx.moveTo(s.x - len, s.y);
+            gCtx.lineTo(s.x + len, s.y);
+            gCtx.moveTo(s.x, s.y - len);
+            gCtx.lineTo(s.x, s.y + len);
+            gCtx.stroke();
+          }
+        });
+
+        // Periodic cosmic shooting stars
+        spawnShootingStar();
+        shootingStars = shootingStars.filter((st) => {
+          st.x += st.vx;
+          st.y += st.vy;
+          st.life += 1;
+          const progress = st.life / st.maxLife;
+          const alpha = Math.sin(progress * Math.PI) * 0.9;
+
+          const tailGrad = gCtx.createLinearGradient(
+            st.x, st.y,
+            st.x - st.vx * 7, st.y - st.vy * 7
+          );
+          tailGrad.addColorStop(0, `rgba(255, 255, 255, ${alpha})`);
+          tailGrad.addColorStop(0.5, `rgba(145, 180, 255, ${alpha * 0.45})`);
+          tailGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+
+          gCtx.strokeStyle = tailGrad;
+          gCtx.lineWidth = 1.6;
+          gCtx.beginPath();
+          gCtx.moveTo(st.x, st.y);
+          gCtx.lineTo(st.x - st.vx * 7, st.y - st.vy * 7);
+          gCtx.stroke();
+
+          return st.life < st.maxLife;
+        });
+
+        gFrame = requestAnimationFrame(drawGalaxy);
+      };
+
+      window.addEventListener("resize", resizeGalaxy);
+      resizeGalaxy();
+      gFrame = requestAnimationFrame(drawGalaxy);
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          cancelAnimationFrame(gFrame);
+        } else {
+          gFrame = requestAnimationFrame(drawGalaxy);
+        }
+      });
+    }
+
+    /* ==========================================================================
+       9. FOREGROUND RELATIVISTIC BLACK HOLE & 3D ORBITAL DISCOGRAPHY CANVAS
+       ========================================================================== */
+    const canvas = document.querySelector("#blackhole");
+    const ctx = canvas?.getContext("2d");
+    const tooltip = document.querySelector("#orbit-tooltip");
+    const tooltipNum = document.querySelector("#tooltip-num");
+    const tooltipTitle = document.querySelector("#tooltip-title");
+
+    const orbitTracks = tracks.map((t, idx) => ({
+      title: t.title,
+      number: t.number,
+      type: t.type,
+      cover: t.cover,
+      fallback: fallbackCovers[idx],
+      url: t.url
+    }));
+
+    if (canvas && ctx) {
+      const images = orbitTracks.map((track) => {
+        const img = new Image();
+        img.src = track.cover;
+        img.addEventListener("error", () => {
+          img.src = track.fallback;
+        }, { once: true });
+        return img;
+      });
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let rotation = 0;
+      let pointerX = -1000;
+      let pointerY = -1000;
+      let parallaxX = 0;
+      let parallaxY = 0;
+      let targetParallaxX = 0;
+      let targetParallaxY = 0;
+      let dragging = false;
+      let moved = false;
+      let lastX = 0;
+      let dragVelocity = 0;
+      let hoveredTrack = -1;
+      let plasmaDust = [];
+      let coverPositions = [];
+      let animationFrame = 0;
+
+      const resize = () => {
+        const rect = canvas.getBoundingClientRect();
+        width = Math.max(rect.width, 1);
+        height = Math.max(rect.height, 1);
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        plasmaDust = Array.from({ length: 100 }, () => ({
+          angle: Math.random() * Math.PI * 2,
+          radiusFactor: 1.32 + Math.random() * 1.85,
+          speed: (Math.random() * 0.00055 + 0.00025) * (Math.random() > 0.3 ? 1 : -1),
+          size: Math.random() * 2 + 0.6,
+          isRed: Math.random() > 0.45
+        }));
+      };
+
+      const draw = (time) => {
+        if (!ctx) return;
+
+        ctx.clearRect(0, 0, width, height);
+
+        parallaxX += (targetParallaxX - parallaxX) * 0.06;
+        parallaxY += (targetParallaxY - parallaxY) * 0.06;
+
+        const mobile = width < 600;
+        const centerX = width * 0.5 + parallaxX * 14;
+        const centerY = height * 0.52 + parallaxY * 9;
+        const orbitX = mobile ? width * 0.38 : Math.min(width * 0.36, 330);
+        const orbitY = mobile ? height * 0.25 : Math.min(height * 0.26, 128);
+        const coreRadius = mobile
+          ? Math.max(34, Math.min(width, height) * 0.14)
+          : Math.max(46, Math.min(width, height) * 0.145);
+
+        // 1. RELATIVISTIC NEBULA HALO
+        const halo = ctx.createRadialGradient(
+          centerX, centerY, coreRadius * 0.4,
+          centerX, centerY, orbitX * 1.45
+        );
+        halo.addColorStop(0, "rgba(40,32,95,0.12)");
+        halo.addColorStop(0.32, "rgba(65,109,255,0.24)");
+        halo.addColorStop(0.68, "rgba(255,48,76,0.15)");
+        halo.addColorStop(1, "rgba(0,0,0,0)");
+
+        ctx.fillStyle = halo;
+        ctx.fillRect(0, 0, width, height);
+
+        // 2. ORBITAL TRAJECTORY RINGS
+        ctx.save();
+        ctx.translate(centerX, centerY);
+        ctx.rotate(-0.14);
+
+        [0.74, 1, 1.26].forEach((factor, index) => {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, orbitX * factor, orbitY * factor, 0, 0, Math.PI * 2);
+          ctx.strokeStyle = index === 1
+            ? "rgba(180,165,255,0.32)"
+            : "rgba(120,145,255,0.11)";
+          ctx.lineWidth = index === 1 ? 1.35 : 0.8;
+          ctx.stroke();
+        });
+        ctx.restore();
+
+        // 3. GRAVITATIONAL LENSING ARCH (UPPER PHOTON RING)
+        ctx.save();
+        ctx.translate(centerX, centerY);
+        ctx.rotate(-0.15);
+        ctx.beginPath();
+        ctx.arc(0, 0, coreRadius * 1.48, Math.PI * 1.04, Math.PI * 1.96);
+        ctx.strokeStyle = "rgba(205, 220, 255, 0.38)";
+        ctx.lineWidth = 2.4;
+        ctx.shadowBlur = 24;
+        ctx.shadowColor = "#416dff";
+        ctx.stroke();
+        ctx.restore();
+        ctx.shadowBlur = 0;
+
+        // 4. ACCRETION DISK & SWIRLING PLASMA DUST
+        ctx.save();
+        ctx.translate(centerX, centerY);
+        ctx.rotate(-0.16 + rotation * 0.12);
+
+        for (let i = 0; i < 14; i++) {
+          const angle = time * 0.00018 + i * 0.65;
+          const rx = coreRadius * (1.42 + i * 0.17);
+          const ry = coreRadius * (0.31 + i * 0.04);
+
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rx, ry, angle * 0.08, 0, Math.PI * 2);
+          ctx.strokeStyle = i % 2 === 0
+            ? `rgba(255,48,76,${0.3 - i * 0.013})`
+            : `rgba(65,109,255,${0.27 - i * 0.013})`;
+          ctx.lineWidth = 1.9 + (i % 3);
+          ctx.shadowBlur = 18;
+          ctx.shadowColor = i % 2 === 0 ? "#ff304c" : "#416dff";
+          ctx.stroke();
+        }
+
+        plasmaDust.forEach((p) => {
+          const a = p.angle + time * p.speed + rotation * 0.55;
+          const px = Math.cos(a) * coreRadius * p.radiusFactor * 1.48;
+          const py = Math.sin(a) * coreRadius * p.radiusFactor * 0.34;
+          ctx.fillStyle = p.isRed ? "rgba(255, 115, 138, 0.78)" : "rgba(135, 175, 255, 0.78)";
+          ctx.beginPath();
+          ctx.arc(px, py, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.restore();
+        ctx.shadowBlur = 0;
+
+        // 5. COMPUTE 3D DEPTH-SORTED ORBITAL COVERS
+        const orbitSpeed = rotation + time * 0.00015;
+        const computedCovers = orbitTracks.map((track, index) => {
+          const angle = orbitSpeed + (index / orbitTracks.length) * Math.PI * 2;
+          const depth = Math.sin(angle);
+          const x = centerX + Math.cos(angle) * orbitX;
+          const y = centerY + depth * orbitY;
+          const perspective = 0.74 + (depth + 1) * 0.18;
+          const size = (mobile ? 48 : 76) * perspective;
+          return { track, index, angle, depth, x, y, size };
+        });
+
+        const drawAlbumCover = (item) => {
+          const { index, angle, depth, x, y, size } = item;
+          const isHovered = hoveredTrack === index;
+          const alpha = depth < 0 ? 0.72 + (depth + 1) * 0.28 : 1;
+
+          ctx.save();
+          ctx.globalAlpha = isHovered ? 1 : alpha;
+          ctx.translate(x, y);
+          ctx.rotate(Math.sin(angle) * 0.07);
+
+          ctx.shadowBlur = isHovered ? 44 : 24;
+          ctx.shadowColor = index % 2 === 0 ? "#ff304c" : "#416dff";
+
+          if (images[index].complete && images[index].naturalWidth > 0) {
+            ctx.drawImage(images[index], -size / 2, -size / 2, size, size);
+          } else {
+            ctx.fillStyle = "#12121e";
+            ctx.fillRect(-size / 2, -size / 2, size, size);
+          }
+
+          ctx.shadowBlur = 0;
+          ctx.strokeStyle = isHovered ? "#ffffff" : "rgba(255,255,255,0.62)";
+          ctx.lineWidth = isHovered ? 2.2 : 1;
+          ctx.strokeRect(-size / 2, -size / 2, size, size);
+
+          if (isHovered) {
+            ctx.fillStyle = "rgba(4,4,9,0.58)";
+            ctx.fillRect(-size / 2, -size / 2, size, size);
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "700 10px 'JetBrains Mono', monospace";
+            ctx.textAlign = "center";
+            ctx.fillText("OPEN ↗", 0, 4);
+          }
+
+          ctx.restore();
+        };
+
+        // Back-half covers behind the event horizon
+        computedCovers
+          .filter((c) => c.depth < 0)
+          .sort((a, b) => a.depth - b.depth)
+          .forEach(drawAlbumCover);
+
+        // 6. EVENT HORIZON BLACK HOLE CORE
+        const blackGradient = ctx.createRadialGradient(
+          centerX - coreRadius * 0.18,
+          centerY - coreRadius * 0.22,
+          1,
+          centerX, centerY,
+          coreRadius * 1.42
+        );
+
+        blackGradient.addColorStop(0, "#000000");
+        blackGradient.addColorStop(0.72, "#020206");
+        blackGradient.addColorStop(0.88, "#080b1c");
+        blackGradient.addColorStop(1, "rgba(40,65,145,0)");
+
+        ctx.fillStyle = blackGradient;
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, coreRadius * 1.42, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.save();
+        ctx.shadowBlur = 40;
+        ctx.shadowColor = "#5a78ff";
+        ctx.strokeStyle = "rgba(140,165,255,0.52)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, coreRadius, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        // Front-half covers in foreground
+        computedCovers
+          .filter((c) => c.depth >= 0)
+          .sort((a, b) => a.depth - b.depth)
+          .forEach(drawAlbumCover);
+
+        coverPositions = computedCovers;
+
+        // 7. ROTATION & INERTIA
+        rotation += dragging ? dragVelocity : 0.0014;
+        if (!dragging) dragVelocity *= 0.94;
+
+        // 8. HOVER DETECTION & FLOATING TELEMETRY TOOLTIP
+        let closest = -1;
+        let distance = Infinity;
+        let hoveredItem = null;
+
+        coverPositions.forEach((cover) => {
+          const d = Math.hypot(pointerX - cover.x, pointerY - cover.y);
+          if (d < cover.size * 0.85 && d < distance) {
+            closest = cover.index;
+            distance = d;
+            hoveredItem = cover;
+          }
+        });
+
+        hoveredTrack = closest;
+        canvas.style.cursor = closest >= 0 ? "pointer" : dragging ? "grabbing" : "grab";
+
+        if (tooltip && tooltipNum && tooltipTitle) {
+          if (hoveredItem && !dragging) {
+            tooltipNum.textContent = `${hoveredItem.track.number} / ${hoveredItem.track.type}`;
+            tooltipTitle.textContent = hoveredItem.track.title;
+            tooltip.style.left = `${hoveredItem.x}px`;
+            tooltip.style.top = `${hoveredItem.y - hoveredItem.size * 0.45}px`;
+            tooltip.classList.add("visible");
+          } else {
+            tooltip.classList.remove("visible");
+          }
+        }
+
+        animationFrame = requestAnimationFrame(draw);
+      };
+
+      canvas.addEventListener("pointerdown", (event) => {
+        dragging = true;
+        moved = false;
+        lastX = event.clientX;
+        canvas.setPointerCapture(event.pointerId);
+      });
+
+      canvas.addEventListener("pointermove", (event) => {
+        const rect = canvas.getBoundingClientRect();
+        pointerX = event.clientX - rect.left;
+        pointerY = event.clientY - rect.top;
+
+        targetParallaxX = (pointerX / Math.max(rect.width, 1) - 0.5) * 2;
+        targetParallaxY = (pointerY / Math.max(rect.height, 1) - 0.5) * 2;
+
+        if (dragging) {
+          const dx = event.clientX - lastX;
+          if (Math.abs(dx) > 2) moved = true;
+          dragVelocity = dx * 0.0032;
+          rotation += dx * 0.0032;
+          lastX = event.clientX;
+        }
+      });
+
+      canvas.addEventListener("pointerup", () => {
+        dragging = false;
+      });
+
+      canvas.addEventListener("pointercancel", () => {
+        dragging = false;
+      });
+
+      canvas.addEventListener("click", () => {
+        if (moved) {
+          moved = false;
+          return;
+        }
+
+        if (hoveredTrack >= 0) {
+          window.open(orbitTracks[hoveredTrack].url, "_blank", "noopener,noreferrer");
+        }
+      });
+
+      canvas.addEventListener("pointerleave", () => {
+        if (!dragging) {
+          pointerX = -1000;
+          pointerY = -1000;
+          hoveredTrack = -1;
+          targetParallaxX = 0;
+          targetParallaxY = 0;
+          tooltip?.classList.remove("visible");
+        }
+      });
+
+      window.addEventListener("resize", resize);
+      resize();
+      animationFrame = requestAnimationFrame(draw);
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          cancelAnimationFrame(animationFrame);
+        } else {
+          animationFrame = requestAnimationFrame(draw);
+        }
+      });
+    }
+  </script>
+</body>
+</html>
